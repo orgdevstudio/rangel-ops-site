@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
-import { Section, Container, SectionReveal } from "@/components/ui";
 import { sellerflowLanding } from "@/config/sellerflow-landing";
 import { cn } from "@/lib/utils";
+import { Reveal } from "./Reveal";
+import { ArrowGlyph, SectionHeader, SfSection } from "./ui";
 
 export function SellerFlowFaq() {
   const { faq } = sellerflowLanding;
@@ -11,70 +13,74 @@ export function SellerFlowFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <Section id={faq.id} variant="default" background="muted">
-      <SectionReveal>
-        <Container size="md">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0EA5E9]/90">
-              {faq.eyebrow}
-            </p>
-            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl leading-[1.2]">
-              {faq.title}
-            </h2>
+    <SfSection id={faq.id} tone="paper2">
+      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeader align="left" eyebrow={faq.eyebrow} title={faq.title} />
+          <div className="mt-8 rounded-3xl bg-sf-ink-950 p-6 text-white">
+            <p className="font-sf-display text-xl font-bold">{faq.helpTitle}</p>
+            <p className="mt-1 text-sm text-stone-300">{faq.helpText}</p>
+            <Link
+              href={faq.helpHref}
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-sf-red-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-sf-red-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sf-red-300"
+            >
+              {faq.helpLabel}
+              <ArrowGlyph className="h-4 w-4" />
+            </Link>
           </div>
+        </Reveal>
 
-          <div className="mt-12 space-y-3">
-            {faq.items.map((item, index) => {
-              const isOpen = openIndex === index;
-              const panelId = `${baseId}-panel-${index}`;
-              const buttonId = `${baseId}-button-${index}`;
-
-              return (
-                <div
-                  key={item.question}
-                  className="rounded-2xl border border-white/[0.06] bg-white/[0.03] overflow-hidden"
-                >
-                  <h3>
-                    <button
-                      type="button"
-                      id={buttonId}
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpenIndex(isOpen ? null : index)}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-white transition-colors duration-200 ease-out hover:text-[#22D3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9] focus-visible:ring-inset sm:px-6 sm:py-5"
-                    >
-                      <span>{item.question}</span>
-                      <svg
-                        className={cn(
-                          "h-5 w-5 shrink-0 text-[#94a3b8] transition-transform duration-300 ease-out",
-                          isOpen && "rotate-180 text-[#0EA5E9]"
-                        )}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-                  </h3>
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    hidden={!isOpen}
-                    className={cn(!isOpen && "hidden")}
+        <div className="space-y-3">
+          {faq.items.map((item, index) => {
+            const isOpen = openIndex === index;
+            const panelId = `${baseId}-panel-${index}`;
+            const buttonId = `${baseId}-button-${index}`;
+            return (
+              <div
+                key={item.question}
+                className={cn(
+                  "overflow-hidden rounded-2xl border bg-white transition-colors duration-300",
+                  isOpen ? "border-sf-red-300 shadow-[0_16px_32px_-22px_rgba(200,21,27,0.5)]" : "border-sf-line"
+                )}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    id={buttonId}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-sf-display text-lg font-bold text-sf-ink-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sf-red-600"
                   >
-                    <p className="border-t border-white/[0.06] px-5 pb-5 pt-4 text-sm leading-[1.65] text-[#94a3b8]/85 sm:px-6 sm:pb-6">
-                      {item.answer}
-                    </p>
+                    <span>{item.question}</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      className={cn("h-5 w-5 shrink-0 transition-transform duration-300", isOpen ? "rotate-180 text-sf-red-600" : "text-stone-500")}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2.2}
+                      aria-hidden
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  inert={!isOpen}
+                  className={cn("grid transition-all duration-300 ease-out", isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-6 text-[15px] leading-relaxed text-stone-600">{item.answer}</p>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </Container>
-      </SectionReveal>
-    </Section>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </SfSection>
   );
 }

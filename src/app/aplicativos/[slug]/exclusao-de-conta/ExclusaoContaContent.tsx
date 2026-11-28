@@ -35,9 +35,62 @@ const REQUEST_TYPE_LABELS = {
   "dados-especificos": "Solicitar exclusão de dados específicos",
 } as const;
 
+/**
+ * Classes por tema. "legacy" mantém exatamente o visual atual dos demais apps;
+ * "driveflow" aplica a identidade da landing do DriveFlow.
+ */
+const themes = {
+  legacy: {
+    card: "rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-sm sm:p-10",
+    tile: "bg-[#0EA5E9]/15 text-[#0EA5E9]",
+    noticeSuccess: "rounded-xl border border-[#0EA5E9]/30 bg-[#0EA5E9]/10 p-8 text-center",
+    noticeSubject: "mt-6 rounded-lg border border-[#0EA5E9]/30 bg-[#0EA5E9]/10 px-4 py-3",
+    focus: "focus:border-[#0EA5E9] focus:outline-none focus:ring-1 focus:ring-[#0EA5E9]",
+    link: "text-[#0EA5E9] transition-colors duration-200 ease-out hover:text-[#22D3EE]",
+    h2: "text-xl font-bold tracking-tight text-white sm:text-2xl",
+  },
+  driveflow: {
+    card: "rounded-3xl border border-white/10 bg-navy-900/70 p-7 sm:p-9",
+    tile: "bg-flame-500/15 text-flame-400 ring-1 ring-flame-500/25",
+    noticeSuccess: "rounded-xl border border-flame-500/30 bg-flame-500/10 p-8 text-center",
+    noticeSubject: "mt-6 rounded-lg border border-flame-500/30 bg-flame-500/10 px-4 py-3",
+    focus: "focus:border-flame-400 focus:outline-none focus:ring-1 focus:ring-flame-400",
+    link: "text-flame-400 transition-colors duration-200 ease-out hover:text-flame-300",
+    h2: "font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl",
+  },
+  biliup: {
+    card: "rounded-3xl border border-white/10 bg-night-900/80 p-7 sm:p-9",
+    tile: "bg-violet-500/20 text-violet-300 ring-1 ring-violet-400/30",
+    noticeSuccess: "rounded-xl border border-violet-400/30 bg-violet-500/10 p-8 text-center",
+    noticeSubject: "mt-6 rounded-lg border border-violet-400/30 bg-violet-500/10 px-4 py-3",
+    focus: "focus:border-violet-400 focus:outline-none focus:ring-1 focus:ring-violet-400",
+    link: "text-violet-300 transition-colors duration-200 ease-out hover:text-violet-100",
+    h2: "font-bu-display text-xl tracking-tight text-white sm:text-2xl",
+  },
+  sellerflow: {
+    card: "rounded-3xl border border-white/10 bg-sf-ink-900/80 p-7 sm:p-9",
+    tile: "bg-sf-red-500/20 text-sf-red-300 ring-1 ring-sf-red-400/30",
+    noticeSuccess: "rounded-xl border border-sf-red-400/30 bg-sf-red-500/10 p-8 text-center",
+    noticeSubject: "mt-6 rounded-lg border border-sf-red-400/30 bg-sf-red-500/10 px-4 py-3",
+    focus: "focus:border-sf-red-400 focus:outline-none focus:ring-1 focus:ring-sf-red-400",
+    link: "text-sf-red-300 transition-colors duration-200 ease-out hover:text-white",
+    h2: "font-sf-display text-xl font-extrabold tracking-tight text-white sm:text-2xl",
+  },
+} as const;
+
 export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
   const appPath = `/aplicativos/${slug}`;
   const appName = APP_NAMES[slug];
+  const isDf = slug === "driveflow";
+  const isBu = slug === "biliup";
+  const isSf = slug === "sellerflow";
+  const th = isDf
+    ? themes.driveflow
+    : isBu
+      ? themes.biliup
+      : isSf
+        ? themes.sellerflow
+        : themes.legacy;
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<FormErrors>({});
 
@@ -109,7 +162,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
   const formContent =
     status === "success" ? (
       <div
-        className="rounded-xl border border-[#0EA5E9]/30 bg-[#0EA5E9]/10 p-8 text-center"
+        className={th.noticeSuccess}
         role="status"
         aria-live="polite"
       >
@@ -152,7 +205,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
             type="text"
             required
             autoComplete="name"
-            className="mt-2 block w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-[#94a3b8]/60 focus:border-[#0EA5E9] focus:outline-none focus:ring-1 focus:ring-[#0EA5E9] disabled:opacity-50"
+            className={`mt-2 block w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-[#94a3b8]/60 ${th.focus} disabled:opacity-50`}
             placeholder="Seu nome completo"
             disabled={status === "submitting"}
             aria-invalid={!!errors.nome}
@@ -177,7 +230,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
             type="email"
             required
             autoComplete="email"
-            className="mt-2 block w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-[#94a3b8]/60 focus:border-[#0EA5E9] focus:outline-none focus:ring-1 focus:ring-[#0EA5E9] disabled:opacity-50"
+            className={`mt-2 block w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-[#94a3b8]/60 ${th.focus} disabled:opacity-50`}
             placeholder="seu@email.com"
             disabled={status === "submitting"}
             aria-invalid={!!errors.email}
@@ -197,7 +250,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
             id="tipo"
             name="tipo"
             required
-            className="mt-2 block w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white focus:border-[#0EA5E9] focus:outline-none focus:ring-1 focus:ring-[#0EA5E9] disabled:opacity-50 [&>option]:bg-[#0A1624]"
+            className={`mt-2 block w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white ${th.focus} disabled:opacity-50 [&>option]:bg-[#0A1624]`}
             disabled={status === "submitting"}
             aria-invalid={!!errors.tipo}
             aria-describedby={errors.tipo ? "tipo-error" : undefined}
@@ -229,7 +282,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
             name="mensagem"
             rows={4}
             required
-            className="mt-2 block w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-[#94a3b8]/60 focus:border-[#0EA5E9] focus:outline-none focus:ring-1 focus:ring-[#0EA5E9] disabled:opacity-50"
+            className={`mt-2 block w-full rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-[#94a3b8]/60 ${th.focus} disabled:opacity-50`}
             placeholder="Descreva sua solicitação de exclusão."
             disabled={status === "submitting"}
             aria-invalid={!!errors.mensagem}
@@ -251,22 +304,8 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
       </form>
     );
 
-  return (
-    <Section variant="default" background="default">
-      <Container size="xl">
-        <article className="mx-auto max-w-3xl pb-24 pt-16">
-          <Link
-            href={appPath}
-            className="inline-flex items-center text-sm font-medium text-[#94a3b8] transition-colors duration-200 ease-out hover:text-white"
-          >
-            ← Voltar ao {appName}
-          </Link>
-
-          <header className="mt-12">
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.2]">
-              Exclusão de conta e dados
-            </h1>
-            <p className="mt-4 text-base text-[#94a3b8]/90 leading-[1.65]">
+  const intro = (
+    <>
               {slug === "driveflow" ? (
                 <>
                   O DriveFlow segue a Lei Geral de Proteção de Dados (LGPD) e as
@@ -326,16 +365,17 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
                   associados a ela.
                 </>
               )}
-            </p>
-          </header>
+    </>
+  );
 
+  const cards = (
           <div className="mt-14 space-y-10">
             <div
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-sm sm:p-10"
+              className={th.card}
               style={{ boxShadow: "0 4px 24px -4px rgba(0,0,0,0.2)" }}
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0EA5E9]/15 text-[#0EA5E9]">
+                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${th.tile}`}>
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -351,7 +391,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                  <h2 className={th.h2}>
                     Exclusão pelo aplicativo
                   </h2>
                   <p className="mt-4 text-base text-[#94a3b8]/90 leading-[1.75]">
@@ -502,11 +542,11 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
             </div>
 
             <div
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-sm sm:p-10"
+              className={th.card}
               style={{ boxShadow: "0 4px 24px -4px rgba(0,0,0,0.2)" }}
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0EA5E9]/15 text-[#0EA5E9]">
+                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${th.tile}`}>
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -522,7 +562,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                  <h2 className={th.h2}>
                     Dados excluídos
                   </h2>
                   {slug === "driveflow" ? (
@@ -837,11 +877,11 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
             </div>
 
             <div
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-sm sm:p-10"
+              className={th.card}
               style={{ boxShadow: "0 4px 24px -4px rgba(0,0,0,0.2)" }}
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0EA5E9]/15 text-[#0EA5E9]">
+                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${th.tile}`}>
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -857,7 +897,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                  <h2 className={th.h2}>
                     Sem acesso ao aplicativo
                   </h2>
                   <p className="mt-4 text-base text-[#94a3b8]/90 leading-[1.75]">
@@ -890,7 +930,7 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
                   </p>
                   <a
                     href="mailto:support@rangelops.com"
-                    className="mt-4 inline-block font-medium text-[#0EA5E9] transition-colors duration-200 ease-out hover:text-[#22D3EE]"
+                    className={`mt-4 inline-block font-medium ${th.link}`}
                   >
                     support@rangelops.com
                   </a>
@@ -899,13 +939,13 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
             </div>
 
             <div
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-sm sm:p-10"
+              className={th.card}
               style={{ boxShadow: "0 4px 24px -4px rgba(0,0,0,0.2)" }}
             >
-              <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+              <h2 className={th.h2}>
                 Solicitar exclusão
               </h2>
-              <div className="mt-6 rounded-lg border border-[#0EA5E9]/30 bg-[#0EA5E9]/10 px-4 py-3">
+              <div className={th.noticeSubject}>
                 <p className="text-xs uppercase tracking-[0.12em] text-[#94a3b8]/80">
                   Assunto do envio
                 </p>
@@ -968,6 +1008,39 @@ export function ExclusaoContaContent({ slug }: { slug: ExclusaoAppSlug }) {
               <div className="mt-8">{formContent}</div>
             </div>
           </div>
+  );
+
+  // DriveFlow, BiliUp e SellerFlow: a casca visual (DfLegalPage / BuLegalPage / SfLegalPage) é aplicada pela page.tsx; aqui só o conteúdo.
+  if (isDf || isBu || isSf) {
+    return (
+      <>
+        <p className="text-base leading-[1.75] text-slate-300">{intro}</p>
+        {cards}
+      </>
+    );
+  }
+
+  return (
+    <Section variant="default" background="default">
+      <Container size="xl">
+        <article className="mx-auto max-w-3xl pb-24 pt-16">
+          <Link
+            href={appPath}
+            className="inline-flex items-center text-sm font-medium text-[#94a3b8] transition-colors duration-200 ease-out hover:text-white"
+          >
+            ← Voltar ao {appName}
+          </Link>
+
+          <header className="mt-12">
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.2]">
+              Exclusão de conta e dados
+            </h1>
+            <p className="mt-4 text-base text-[#94a3b8]/90 leading-[1.65]">
+              {intro}
+            </p>
+          </header>
+
+          {cards}
 
           <footer className="mt-16 border-t border-white/10 pt-8">
             <Link

@@ -1,6 +1,12 @@
 /**
- * Registry tipado de mídia do SellerFlow.
- * Substitua os arquivos em public/ com o mesmo nome — sem alterar componentes.
+ * Mídia do SellerFlow.
+ *
+ * - Capturas de tela (showcase): imagens reais do app, sem edição.
+ * - `web.illustration` e `problem` são ilustrações geradas (não são capturas);
+ *   a landing as identifica como "Ilustração" quando aparecem.
+ * - `icon` e `mark` são derivados de assets/ do projeto do app (os originais
+ *   não foram alterados).
+ * - `hero` é mantido porque seções antigas ainda o referenciam.
  */
 
 export type MediaAspect = "phone" | "desktop" | "landscape" | "composition";
@@ -13,41 +19,48 @@ export type SellerflowMediaAsset = {
   aspect: MediaAspect;
 };
 
+const base = "/images/apps/sellerflow";
+
 export const sellerflowMedia = {
   hero: {
-    src: "/images/apps/sellerflow/hero-productivity.png",
+    src: `${base}/hero-productivity.png`,
     alt: "Vendedor no desktop com visão clara de lucro, faturamento e margem no SellerFlow",
     width: 1024,
     height: 694,
     aspect: "landscape" as const,
   },
 
-  syncComposition: {
-    src: "/images/apps/sellerflow/hero-android-web.png",
-    alt: "SellerFlow no Android e no ERP Web — mesma conta, sincronização automática",
-    width: 1024,
-    height: 682,
+  icon: {
+    src: `${base}/icon.png`,
+    alt: "Ícone do SellerFlow",
+    width: 512,
+    height: 512,
     aspect: "composition" as const,
   },
 
-  solution: {
-    before: {
-      src: "/images/apps/sellerflow/solution/before-v1.png",
-      alt: "Vendedor estressado à noite — operação no escuro sem clareza de lucro",
-      width: 1024,
-      height: 682,
-      aspect: "landscape" as const,
-    },
-    platform: {
-      src: "/images/apps/sellerflow/solution/platform-v1.png",
-      alt: "SellerFlow no notebook e no celular — Android e ERP Web na mesma conta",
-      width: 1024,
-      height: 682,
-      aspect: "landscape" as const,
-    },
-    after: {
-      src: "/images/apps/sellerflow/solution/after-v1.png",
-      alt: "Vendedor confiante com lucro líquido e métricas sob controle no SellerFlow",
+  /** Marca "S" com seta (transparente), usada como marca d'água. */
+  mark: {
+    src: `${base}/mark.png`,
+    alt: "",
+    width: 747,
+    height: 585,
+    aspect: "composition" as const,
+  },
+
+  /** Ilustração (gerada) do operador no escuro, em preto e branco. */
+  problem: {
+    src: `${base}/solution/before-v1.png`,
+    alt: "Ilustração: vendedor preocupado à noite diante do notebook, sem clareza do lucro",
+    width: 1024,
+    height: 682,
+    aspect: "landscape" as const,
+  },
+
+  web: {
+    /** Ilustração (gerada): notebook e celular com o SellerFlow. */
+    illustration: {
+      src: `${base}/solution/platform-v1.png`,
+      alt: "Ilustração: SellerFlow no notebook (ERP Web) e no celular (Android)",
       width: 1024,
       height: 682,
       aspect: "landscape" as const,
@@ -56,56 +69,40 @@ export const sellerflowMedia = {
 
   showcase: {
     calculator: {
-      src: "/images/apps/sellerflow/screenshots/calculator-v1.png",
-      alt: "Calculadora SellerFlow no Android — preço de venda e lucro líquido por produto",
+      src: `${base}/screenshots/calculator-v1.png`,
+      alt: "Calculadora do SellerFlow: preço de venda, taxa Shopee, custo, insumos e lucro por unidade",
       width: 470,
       height: 1024,
       aspect: "phone" as const,
     },
     products: {
-      src: "/images/apps/sellerflow/screenshots/products-fechamento-v1.png",
-      alt: "Produtos do fechamento no SellerFlow — importados da planilha Shopee com custo e insumos",
+      src: `${base}/screenshots/products-fechamento-v1.png`,
+      alt: "Produtos do fechamento no SellerFlow, importados da planilha da Shopee, com custo e insumos",
       width: 467,
       height: 1024,
       aspect: "phone" as const,
     },
     closings: {
-      src: "/images/apps/sellerflow/screenshots/fechamento-resultado-v1.png",
-      alt: "Resultado do fechamento no SellerFlow — faturamento, lucro líquido e margem do período",
+      src: `${base}/screenshots/fechamento-resultado-v1.png`,
+      alt: "Resultado do fechamento no SellerFlow: faturamento total, lucro líquido e margem líquida",
       width: 469,
       height: 1024,
       aspect: "phone" as const,
     },
     home: {
-      src: "/images/apps/sellerflow/screenshots/home-v1.png",
-      alt: "Home do SellerFlow — lucro do último fechamento e atalhos para Calculadora e Fechamento",
+      src: `${base}/screenshots/home-v1.png`,
+      alt: "Início do SellerFlow: resultado do último fechamento e atalhos para Calculadora e Fechamento",
       width: 468,
       height: 1024,
       aspect: "phone" as const,
     },
     webErp: {
-      src: "/images/apps/sellerflow/screenshots/web-erp-v1.png",
-      alt: "SellerFlow ERP Web no desktop — fechamento com lucro líquido e despesas no computador",
+      src: `${base}/screenshots/web-erp-v1.png`,
+      alt: "ERP Web do SellerFlow no desktop",
       width: 1024,
       height: 682,
       aspect: "landscape" as const,
     },
-  },
-
-  /**
-   * Ative `enabled: true` e adicione `demo.mp4` em public/images/apps/sellerflow/video/
-   * quando o vídeo estiver pronto.
-   */
-  video: {
-    src: "/images/apps/sellerflow/video/demo.mp4",
-    poster: {
-      src: "/images/apps/sellerflow/video/demo-poster.png",
-      alt: "Prévia do vídeo demonstrativo do SellerFlow",
-      width: 1280,
-      height: 800,
-      aspect: "desktop" as const,
-    },
-    enabled: false as boolean,
   },
 } as const;
 

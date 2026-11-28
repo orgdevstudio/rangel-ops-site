@@ -57,21 +57,43 @@ export const driveflowMedia = {
     },
   },
 
+  /** Indicadores reais do app (recortados da captura oficial), um por resultado. */
+  overlays: {
+    go: {
+      src: "/images/apps/driveflow/overlays/vale-a-pena.png",
+      alt: "Indicador verde do DriveFlow: R$ 2,32 por km, R$ 40,23 por hora, nota 4,89 — vale a pena",
+      width: 360,
+      height: 122,
+    },
+    maybe: {
+      src: "/images/apps/driveflow/overlays/atencao.png",
+      alt: "Indicador amarelo do DriveFlow: R$ 1,48 por km, R$ 36,97 por hora, nota 4,92 — atenção",
+      width: 360,
+      height: 120,
+    },
+    stop: {
+      src: "/images/apps/driveflow/overlays/nao-vale.png",
+      alt: "Indicador vermelho do DriveFlow: R$ 1,02 por km, R$ 16,00 por hora, nota 4,82 — não vale a pena",
+      width: 360,
+      height: 121,
+    },
+  },
+
   criteria: {
     definirGanhos: {
-      src: "/images/apps/driveflow/screenshots/definir-ganhos.png",
-      alt: "Definir Ganhos no DriveFlow — ganho por km, hora, minuto e valor mínimo",
-      width: 390,
-      height: 641,
+      src: "/images/apps/driveflow/screenshots/definir-decisao.png",
+      alt: "Definir Decisão no DriveFlow — faixas ruim, atenção e bom para ganho por km e ganho por hora",
+      width: 437,
+      height: 991,
       aspect: "phone" as const,
       ready: true,
-      slotLabel: "Definir Ganhos",
+      slotLabel: "Definir Decisão",
     },
     overlayStudio: {
-      src: "/images/apps/driveflow/screenshots/personalizar-indicador.png",
-      alt: "Personalizar indicador na tela do DriveFlow — presets e o que aparece sobre a oferta",
-      width: 399,
-      height: 882,
+      src: "/images/apps/driveflow/screenshots/personalizar-indicador-v2.png",
+      alt: "Personalizar indicador no DriveFlow — prévia do indicador, comportamento, arrasto e transparência",
+      width: 489,
+      height: 1057,
       aspect: "phone" as const,
       ready: true,
       slotLabel: "Personalizar indicador",
@@ -107,10 +129,10 @@ export const driveflowMedia = {
       slotLabel: "Fechamento do Dia",
     },
     historico: {
-      src: "/images/apps/driveflow/screenshots/historico-fechamentos.png",
+      src: "/images/apps/driveflow/screenshots/historico-fechamentos-v2.png",
       alt: "Histórico de fechamentos no DriveFlow — dias encerrados com lucro e gastos",
-      width: 460,
-      height: 1024,
+      width: 477,
+      height: 1032,
       aspect: "phone" as const,
       ready: true,
       slotLabel: "Histórico de fechamentos",

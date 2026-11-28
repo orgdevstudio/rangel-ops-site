@@ -1,10 +1,9 @@
-export { BiliUpPageHeader } from "./BiliUpPageHeader";
 export { BiliUpHero } from "./BiliUpHero";
-export { BiliUpProblem } from "./BiliUpProblem";
-export { BiliUpTransformation } from "./BiliUpTransformation";
-export { BiliUpLanguages } from "./BiliUpLanguages";
-export { BiliUpHowItWorks } from "./BiliUpHowItWorks";
-export { BiliUpProductShowcase } from "./BiliUpProductShowcase";
+export { BiliUpStory } from "./BiliUpStory";
+export { BiliUpJourney } from "./BiliUpJourney";
 export { BiliUpFeatures } from "./BiliUpFeatures";
+export { BiliUpLanguages } from "./BiliUpLanguages";
+export { BiliUpCertificate } from "./BiliUpCertificate";
 export { BiliUpFaq } from "./BiliUpFaq";
 export { BiliUpFinalCta } from "./BiliUpFinalCta";
+export { BiliUpStickyCta } from "./BiliUpStickyCta";

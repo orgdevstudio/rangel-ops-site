@@ -1,21 +1,20 @@
+import { dfDisplay } from "@/components/apps/driveflow/font";
 import {
-  Hero,
-  ProblemForWhom,
-  SellerFlowFlagship,
-  AppsPreview,
-  WhyRangelOps,
-  HomeCTA,
-} from "@/components/sections";
+  HomeHero,
+  HomeMarquee,
+  HomeApps,
+  HomeAbout,
+  HomeFinalCta,
+} from "@/components/home";
 
 export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <ProblemForWhom />
-      <SellerFlowFlagship />
-      <AppsPreview />
-      <WhyRangelOps />
-      <HomeCTA />
-    </>
+    <div data-page="home" className={`${dfDisplay.variable} bg-white text-ink`}>
+      <HomeHero />
+      <HomeMarquee />
+      <HomeApps />
+      <HomeAbout />
+      <HomeFinalCta />
+    </div>
   );
 }

@@ -1,253 +1,276 @@
 /**
- * Conteúdo editorial da landing de conversão do BiliUp.
- * Mídia: ver biliup-media.ts (paths desacoplados).
- * Idiomas e recursos alinhados ao catálogo e docs do app Flutter.
+ * Conteúdo editorial da landing do BiliUp (já disponível na Google Play).
+ * Mídia: biliup-media.ts. Fatos de produto (idiomas, pacotes, certificado,
+ * conta) conferidos na documentação do app (docs/PRODUCT.md, STATUS.md,
+ * CERTIFICATES.md, ACCOUNT_AND_PROFILE.md, ARB de planos).
  */
+
+export const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.rangel.biliup";
 
 export const biliupLanding = {
   meta: {
     title: "BiliUp | Aprenda idiomas por missões do dia a dia",
     description:
-      "BiliUp transforma situações reais em missões de aprendizado. Lições curtas, progresso claro e uma experiência premium para usar o idioma de verdade.",
+      "BiliUp transforma situações reais em missões de aprendizado: jornadas, lições curtas, progresso claro e certificado de conclusão. Baixe na Google Play.",
+  },
+
+  play: {
+    href: GOOGLE_PLAY_URL,
+    label: "Baixar na Google Play",
+    kicker: "Disponível na",
   },
 
   hero: {
-    eyebrow: "BiliUp · Aprendizado de idiomas",
-    badge: "Disponível em breve",
-    title: "Aprenda um idioma fazendo coisas de verdade.",
+    eyebrow: "Já disponível na Google Play",
+    titleBefore: "Aprenda um idioma fazendo o que você faria",
+    titleAccent: "na vida real",
     subtitle:
-      "Missões curtas baseadas em situações do dia a dia — do café ao transporte — com progresso claro e uma experiência premium.",
-    primaryCta: "Conhecer o produto",
-    primaryHref: "#produto",
-    secondaryCta: "Fale conosco",
-    secondaryHref: "/contato",
+      "Missões curtas com situações do dia a dia, como cumprimentar, pedir um café e fazer compras, para você praticar até conseguir usar o idioma de verdade.",
+    secondaryLabel: "Ver como funciona",
+    secondaryHref: "#como-funciona",
+    notes: ["As 2 primeiras jornadas de inglês são grátis", "Sem moedas", "Seis idiomas"],
+    bubbles: [
+      { text: "Hello!", className: "left-[-4%] top-[14%]", rot: "-6deg", delay: "0s" },
+      { text: "Olá!", className: "right-[-6%] top-[30%]", rot: "5deg", delay: "-2s" },
+      { text: "¡Hola!", className: "left-[-8%] bottom-[24%]", rot: "-4deg", delay: "-4s" },
+    ],
   },
 
-  problem: {
-    eyebrow: "O problema",
+  story: {
+    id: "problema",
+    eyebrow: "O ponto de partida",
     title: "Estudar um idioma não é o mesmo que conseguir usá-lo",
-    featured: {
-      title: "Você acumula vocabulário e regras — e trava na hora de falar.",
-      description:
-        "Saber a palavra certa não basta se você não sabe quando, onde e como usá-la numa situação real.",
-    },
-    items: [
+    lead: "Você acumula vocabulário e regras e trava na hora de falar. Saber a palavra certa não basta se você não sabe quando, onde e como usá-la.",
+    points: [
       {
         title: "Conteúdo sem propósito",
-        description:
-          "Capítulos e listas isoladas não mostram o que você realmente consegue fazer com o idioma.",
+        text: "Listas e capítulos isolados não mostram o que você realmente consegue fazer.",
       },
       {
         title: "Pouco tempo no dia",
-        description:
-          "Sessões longas e teóricas cabem mal na rotina de quem estuda pelo celular.",
+        text: "Sessões longas e teóricas cabem mal na rotina de quem estuda pelo celular.",
       },
       {
         title: "Progresso invisível",
-        description:
-          "Sem uma jornada clara, fica difícil sentir evolução e manter a motivação.",
+        text: "Sem um caminho claro, é difícil sentir evolução e manter a motivação.",
       },
     ],
-  },
-
-  transformation: {
-    eyebrow: "A transformação",
-    title: "Do estudo solto ao uso real",
-    titleAccent: "uso real",
-    subtitle:
-      "Cada missão entrega uma habilidade concreta. No fim, você sabe o que já consegue fazer.",
-    before: {
-      label: "Antes",
-      title: "Aprendizado no escuro",
-      points: [
-        "Palavras e regras sem contexto",
-        "Dificuldade de começar uma conversa",
-        "Sensação de estudar sem avançar",
-      ],
-    },
-    bridge: {
-      label: "BiliUp",
-      title: "Missões do dia a dia",
-      description:
-        "Situações reais, etapas guiadas e feedback imediato — no celular, no seu ritmo.",
-    },
-    after: {
-      label: "Depois",
-      title: "Habilidade na mão",
-      points: [
-        "Consegue pedir um café no idioma",
-        "Pratica escuta, frases e conversa",
-        "Vê progresso e domínio por missão",
-      ],
+    imageLabelDark: "Aprendizado no escuro",
+    imageLabelLit: "Com uma missão, o caminho aparece",
+    resolve: {
+      title: "No BiliUp, cada missão é uma situação real",
+      text: "Em vez de “hoje é o capítulo 3”, você ouve “hoje você vai aprender a pedir um café”. No fim, sabe dizer o que já consegue fazer.",
     },
   },
 
-  languages: {
-    id: "idiomas",
-    eyebrow: "Idiomas",
-    title: "Escolha o que quer aprender",
-    subtitle:
-      "Cursos disponíveis no app, com interface preparada para um público internacional.",
-    items: [
-      { code: "en-US", name: "Inglês", nativeName: "English" },
-      { code: "es-ES", name: "Espanhol", nativeName: "Español" },
-      { code: "fr-FR", name: "Francês", nativeName: "Français" },
-      { code: "de-DE", name: "Alemão", nativeName: "Deutsch" },
-      { code: "pt-BR", name: "Português", nativeName: "Português" },
-      { code: "hi-IN", name: "Hindi", nativeName: "हिन्दी" },
-    ],
-    note: "A interface acompanha o idioma do aparelho quando suportado (português, inglês, espanhol, francês, alemão e hindi).",
-  },
-
-  howItWorks: {
+  journey: {
+    id: "como-funciona",
     eyebrow: "Como funciona",
-    title: "Da jornada à habilidade",
+    title: "Da jornada à habilidade, passo a passo",
+    subtitle: "Estas são telas reais do aplicativo.",
     steps: [
       {
-        step: "01",
-        title: "Escolha o idioma",
-        description:
-          "Selecione o curso que quer estudar. Cada idioma guarda o próprio progresso.",
+        key: "journey",
+        title: "Siga a sua jornada",
+        text: "A aba Jornada mostra o caminho em ordem: cada missão concluída libera a próxima e o progresso geral fica sempre à vista.",
       },
       {
-        step: "02",
+        key: "mission",
         title: "Entre numa missão",
-        description:
-          "Situações reais — saudações, café, restaurante, compras, transporte — em etapas curtas.",
+        text: "Antes de começar, você vê a situação, o que vai praticar e pode manter o áudio das pronúncias ligado.",
       },
       {
-        step: "03",
-        title: "Pratique e evolua",
-        description:
-          "Vocabulário, escuta, frases e conversa, com feedback imediato e revisão ao concluir.",
-      },
-    ],
-  },
-
-  showcase: {
-    id: "produto",
-    eyebrow: "Por dentro",
-    title: "Uma jornada pensada para o uso real",
-    subtitle:
-      "Do primeiro contato ao domínio de situações cotidianas — com clareza do que você já consegue fazer.",
-    items: [
-      {
-        mediaKey: "missions" as const,
-        eyebrow: "Missões",
-        title: "Aprenda fazendo, não decorando",
-        description:
-          "Cada missão resolve uma situação: cumprimentar, se apresentar, pedir um café, pedir no restaurante, comprar ou se locomover.",
+        key: "vocabulary",
+        title: "Leia a cena e escolha",
+        text: "Cada etapa tem uma cena do dia a dia. Você escolhe a fala que combina com a situação.",
       },
       {
-        mediaKey: "exercises" as const,
-        eyebrow: "Exercícios",
-        title: "Prática variada, em sessões curtas",
-        description:
-          "Vocabulário com imagens, escuta, escolha de resposta, montagem de frases, compreensão e conversas contextualizadas.",
+        key: "sentence",
+        title: "Monte a frase",
+        text: "Arraste as palavras para os espaços e veja a resposta ganhar forma na ordem correta.",
       },
       {
-        mediaKey: "progress" as const,
-        eyebrow: "Progresso",
-        title: "Veja o que já domina",
-        description:
-          "Acompanhe missões concluídas, sequência de estudos e a evolução na jornada — sem truques de retenção.",
+        key: "completed",
+        title: "Conquiste uma habilidade",
+        text: "Ao terminar, você vê o resumo da missão e o que agora consegue fazer no idioma.",
       },
       {
-        mediaKey: "support" as const,
-        eyebrow: "Apoio",
-        title: "Ajuda na hora certa",
-        description:
-          "Dicas e tradução de apoio quando você precisa entender o enunciado — para continuar praticando no idioma estudado.",
+        key: "progress",
+        title: "Acompanhe a evolução",
+        text: "A aba Progresso mostra os seus idiomas e as habilidades conquistadas em cada um.",
       },
     ],
   },
 
   features: {
-    eyebrow: "Recursos",
-    title: "Tudo o que você precisa para evoluir",
-    subtitle:
-      "Uma experiência premium, visual e motivadora — feita para aprender com consistência.",
+    id: "diferenciais",
+    eyebrow: "Diferenciais",
+    title: "Feito para aprender com consistência, sem pressão",
     items: [
       {
-        title: "Missões por temas",
-        description:
-          "Conteúdo organizado em jornadas e situações do cotidiano.",
+        key: "journeys",
+        title: "Jornadas e missões",
+        text: "A primeira jornada, Primeiros passos, reúne Saudações, Apresentações, Pedir um café, Restaurante, Compras e Transporte.",
+        size: "wide",
       },
       {
-        title: "Lições objetivas",
-        description:
-          "Etapas curtas que cabem no celular e no tempo que você tem.",
+        key: "practice",
+        title: "Prática variada",
+        text: "Vocabulário, escuta, escolha da resposta, diálogo rápido e construção de frase.",
+        size: "normal",
       },
       {
-        title: "Escuta e conversa",
-        description:
-          "Áudio no idioma estudado, diálogos e turnos de conversação.",
+        key: "audio",
+        title: "Áudio das expressões",
+        text: "Ouça as frases com a voz do aparelho. O app não grava a sua voz.",
+        size: "normal",
       },
       {
-        title: "Montagem de frases",
-        description:
-          "Construa respostas com peças e veja a frase ganhar forma.",
+        key: "progress",
+        title: "Progresso por idioma",
+        text: "Cada idioma guarda o próprio caminho na sua conta.",
+        size: "normal",
       },
       {
-        title: "Revisão pós-missão",
-        description:
-          "Reveja acertos, atenção e pontos para reforçar o aprendizado.",
-      },
-      {
-        title: "Experiência premium",
-        description:
-          "Interface clara, microinterações e identidade visual marcante.",
+        key: "calm",
+        title: "Sem moedas, só progresso",
+        text: "Nada de moeda virtual para comprar. O foco é o progresso real.",
+        size: "wide",
       },
     ],
+  },
+
+  languages: {
+    id: "idiomas",
+    eyebrow: "Idiomas e acesso",
+    title: "Seis idiomas. Comece de graça pelo inglês.",
+    subtitle:
+      "O acesso aos outros idiomas depende do pacote escolhido. Pagamento único pela Google Play, sem mensalidade e sem renovação.",
+    items: [
+      {
+        flag: "🇺🇸",
+        name: "Inglês",
+        native: "English",
+        tier: "free",
+        note: "As duas primeiras jornadas de inglês são grátis, com energia para estudar.",
+      },
+      { flag: "🇫🇷", name: "Francês", native: "Français", tier: "essential" },
+      { flag: "🇩🇪", name: "Alemão", native: "Deutsch", tier: "essential" },
+      { flag: "🇪🇸", name: "Espanhol", native: "Español", tier: "complete" },
+      { flag: "🇮🇳", name: "Hindi", native: "हिन्दी", tier: "complete" },
+      { flag: "🇧🇷", name: "Português", native: "Português", tier: "complete" },
+    ] as const,
+    tiers: {
+      free: "Grátis",
+      essential: "Essencial",
+      complete: "Completo",
+    },
+    /** Preços conforme D-052 (docs do app). Defina como false para ocultar até conferir na Play Console. */
+    showPrices: true,
+    packs: [
+      {
+        key: "free",
+        name: "Grátis",
+        price: "R$ 0",
+        note: "Para começar",
+        includes: ["As duas primeiras jornadas de inglês são grátis, com energia para estudar"],
+      },
+      {
+        key: "essential",
+        name: "Essencial",
+        price: "R$ 19,90",
+        note: "Pagamento único",
+        includes: ["Inglês, Francês e Alemão", "Todas as missões e jornadas destes idiomas"],
+      },
+      {
+        key: "complete",
+        name: "Completo",
+        price: "R$ 26,90",
+        note: "Pagamento único",
+        featured: true,
+        includes: ["Os 6 idiomas do BiliUp", "Inclui Espanhol, Hindi e Português"],
+      },
+    ],
+    upgrade: "Já tem o Essencial? O upgrade para o Completo custa só R$ 7,00.",
+    fineprint:
+      "Os pacotes liberam o catálogo atual de cada idioma, sem vencimento. Valores e disponibilidade seguem a Google Play.",
+  },
+
+  certificate: {
+    id: "certificado",
+    eyebrow: "Certificado de conclusão",
+    title: "Concluiu o curso? Leve o certificado.",
+    text: "Quando todas as missões disponíveis de um idioma estão concluídas, você pode emitir o certificado de conclusão do curso, com o seu nome, a carga horária e um código de verificação.",
+    points: [
+      "Emitido só quando você pede, depois de ver uma prévia",
+      "CPF é opcional e nunca aparece na página pública de verificação",
+      "Código e QR Code permitem conferir o certificado",
+    ],
+    note: "Certificado de conclusão de curso livre emitido pelo BiliUp. Não substitui certificação oficial.",
+    caption: "Exemplo de certificado. O CPF foi ocultado nesta imagem.",
+    zoom: "Ampliar certificado",
+    close: "Fechar",
   },
 
   faq: {
     id: "faq",
     eyebrow: "Dúvidas",
     title: "Perguntas frequentes",
+    helpTitle: "Ainda com dúvida?",
+    helpText: "Fale com a nossa equipe.",
+    helpLabel: "Falar com a equipe",
+    helpHref: "/contato",
     items: [
       {
         question: "O que é o BiliUp?",
         answer:
-          "É um aplicativo de aprendizado de idiomas baseado em missões. Em vez de capítulos isolados, você pratica situações reais até conseguir usá-las de verdade.",
+          "É um aplicativo de aprendizado de idiomas baseado em missões. Em vez de capítulos isolados, você pratica situações reais do dia a dia até conseguir usá-las de verdade.",
       },
       {
         question: "Como funciona o aprendizado por missões?",
         answer:
-          "Cada missão é uma situação do dia a dia. Você passa por etapas — como vocabulário, escuta, escolha de resposta e montagem de frase — até concluir a habilidade daquela missão.",
+          "Cada missão é uma situação, como cumprimentar alguém ou pedir um café. Você passa por etapas curtas, como vocabulário, escolha da resposta e construção de frase, até concluir a missão e conquistar a habilidade.",
       },
       {
-        question: "Quais idiomas posso aprender?",
+        question: "Quais idiomas posso aprender e quanto custa?",
         answer:
-          "Os cursos disponíveis são inglês, espanhol, francês, alemão, português e hindi. A interface também está preparada nesses idiomas.",
+          "Os cursos são Inglês, Francês, Alemão, Espanhol, Hindi e Português. As duas primeiras jornadas de inglês são grátis, com energia para estudar. O pacote Essencial (R$ 19,90) libera Francês e Alemão, e o Completo (R$ 26,90) libera todos os idiomas. São pagamentos únicos pela Google Play, sem assinatura.",
       },
       {
-        question: "Para quem o BiliUp foi feito?",
+        question: "Preciso criar uma conta para começar?",
         answer:
-          "Para quem quer usar o idioma em situações concretas — viagem, rotina e conversas do dia a dia — com sessões curtas no celular e progresso fácil de enxergar.",
+          "Você pode começar como visitante e criar ou vincular uma conta depois, para proteger o seu progresso. Com conta, o aprendizado acompanha você entre aparelhos.",
       },
       {
-        question: "Preciso de conta para começar?",
+        question: "Como funciona o certificado?",
         answer:
-          "Você pode começar como visitante e criar uma conta depois para proteger o progresso. Conta com e-mail ou Google sincroniza o aprendizado entre aparelhos.",
+          "Ao concluir todas as missões disponíveis de um idioma, você pode emitir o certificado de conclusão desse curso. É um certificado de curso livre emitido pelo BiliUp, com carga horária e código de verificação. Ele não substitui certificação oficial.",
       },
       {
-        question: "Quando o app estará disponível?",
+        question: "Como excluo a minha conta e os meus dados?",
         answer:
-          "O BiliUp ainda está em desenvolvimento. Em breve você poderá baixá-lo nas lojas. Enquanto isso, fale conosco para acompanhar o lançamento.",
+          "Pelo próprio aplicativo, em Dados pessoais. Se não tiver acesso ao app, use a página de exclusão de conta e dados ou escreva para o suporte.",
       },
     ],
   },
 
   finalCta: {
-    title: "Pronto para aprender fazendo?",
+    title: "Comece a sua primeira missão hoje",
     subtitle:
-      "Conheça o BiliUp e acompanhe o lançamento de uma experiência premium de idiomas.",
-    microcopy: "Disponível em breve",
-    primaryCta: "Fale conosco",
-    primaryHref: "/contato",
-    secondaryCta: "Ver idiomas",
-    secondaryHref: "#idiomas",
+      "Baixe o BiliUp na Google Play e aprenda um idioma praticando situações reais.",
+    legalTitle: "Documentos",
+    legal: [
+      { label: "Política de Privacidade", href: "/aplicativos/biliup/politica-de-privacidade" },
+      { label: "Exclusão de conta e dados", href: "/aplicativos/biliup/exclusao-de-conta" },
+      { label: "Termos de Uso", href: "/legal/termos" },
+      { label: "Contato", href: "/contato" },
+    ],
+    instagram: {
+      label: "Instagram",
+      soon: "Em breve",
+      message: "O Instagram do BiliUp chega em breve.",
+    },
   },
 } as const;
 

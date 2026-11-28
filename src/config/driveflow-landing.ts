@@ -14,11 +14,39 @@ export const driveflowLanding = {
     eyebrow: "DriveFlow · Motoristas de aplicativo",
     badge: "Disponível no Android",
     title: "Decida melhor antes de aceitar uma corrida.",
+    titleAccent: "aceitar uma corrida.",
     subtitle:
       "A oferta aparece. O DriveFlow analisa e mostra se vale a pena — com os seus critérios.",
     primaryCta: "Baixar na Google Play",
-    secondaryCta: "Conhecer o produto",
-    secondaryHref: "#produto",
+    secondaryCta: "Ver como funciona",
+    secondaryHref: "#como-funciona",
+    microcopy: "Android · 3 dias de teste pela Google Play",
+    demoCaption: "Exemplo ilustrativo do indicador sobre a oferta",
+  },
+
+  trust: {
+    items: [
+      {
+        icon: "phone" as const,
+        title: "Aplicativo Android",
+        description: "Baixe pela Google Play",
+      },
+      {
+        icon: "route" as const,
+        title: "Uber e 99",
+        description: "Analisa uma oferta de cada vez",
+      },
+      {
+        icon: "clock" as const,
+        title: "3 dias de teste",
+        description: "Pela Google Play, para quem ainda não assinou",
+      },
+      {
+        icon: "sliders" as const,
+        title: "Critérios seus",
+        description: "Faixas de ganho por km e por hora",
+      },
+    ],
   },
 
   problem: {
@@ -48,6 +76,30 @@ export const driveflowLanding = {
     ],
   },
 
+  howItWorks: {
+    id: "como-funciona",
+    eyebrow: "Como funciona",
+    title: "Da configuração à decisão em três passos",
+    subtitle: "Você define a regra uma vez. O DriveFlow aplica em cada oferta.",
+    steps: [
+      {
+        title: "Defina sua decisão",
+        description:
+          "Para cada métrica, como ganho por km e por hora, marque o que é ruim, atenção e bom.",
+      },
+      {
+        title: "Libere as permissões",
+        description:
+          "Permita a leitura de tela e o indicador sobre outros apps, e ligue a Leitura de tela na Home.",
+      },
+      {
+        title: "Decida com o indicador",
+        description:
+          "Quando a oferta chega no Uber ou na 99, o indicador mostra verde (vale a pena), amarelo (atenção) ou vermelho (não vale a pena) — antes do aceite.",
+      },
+    ],
+  },
+
   transformation: {
     eyebrow: "A transformação",
     title: "Do achismo ao controle",
@@ -73,7 +125,7 @@ export const driveflowLanding = {
       label: "Depois",
       title: "Decisão sob controle",
       points: [
-        "Vale a pena, avaliar ou não vale a pena",
+        "Verde, amarelo ou vermelho: vale a pena, atenção ou não",
         "Números claros antes do aceite",
         "Você decide e acompanha a jornada",
       ],
@@ -84,14 +136,14 @@ export const driveflowLanding = {
     eyebrow: "Os seus critérios",
     title: "Você define o que vale a pena",
     subtitle:
-      "Nenhuma corrida é igual. Você escolhe os ganhos mínimos e o DriveFlow usa isso em cada oferta.",
+      "Nenhuma corrida é igual. Você define as faixas de decisão e o DriveFlow usa isso em cada oferta.",
     items: [
       {
         mediaKey: "definirGanhos" as const,
-        eyebrow: "Definir Ganhos",
-        title: "Diga quanto precisa ganhar",
+        eyebrow: "Definir Decisão",
+        title: "Diga o que é bom, atenção ou ruim",
         description:
-          "Ajuste ganho por km, por hora, por minuto e o valor mínimo da corrida. Dá para escolher carro ou moto.",
+          "Para cada métrica, como ganho por km e por hora, você marca as faixas e escolhe quais entram na decisão. Vale para carro e para moto.",
       },
       {
         mediaKey: "overlayStudio" as const,
@@ -141,10 +193,69 @@ export const driveflowLanding = {
     ],
   },
 
+  permissions: {
+    eyebrow: "Transparência",
+    title: "Você sabe o que o app faz — e pode desligar quando quiser",
+    subtitle:
+      "O DriveFlow depende de permissões do Android para analisar a oferta na tela. Veja, em linguagem direta, para que cada uma serve.",
+    items: [
+      {
+        icon: "eye" as const,
+        title: "Leitura de tela",
+        description:
+          "Usa o serviço de acessibilidade do Android para ler valor, distância e tempo da oferta que já está na sua tela.",
+      },
+      {
+        icon: "layers" as const,
+        title: "Indicador sobre outros apps",
+        description:
+          "Mostra o resultado — verde, amarelo ou vermelho — por cima do Uber ou da 99, no tamanho e na posição que você escolher.",
+      },
+      {
+        icon: "shield" as const,
+        title: "Você no controle",
+        description:
+          "Dá para revogar as permissões a qualquer momento nas configurações do Android. Não usamos esse canal para publicidade comportamental nem para revenda de dados.",
+      },
+    ],
+    linkLabel: "Ler a Política de Privacidade",
+    linkHref: "/aplicativos/driveflow/politica-de-privacidade",
+  },
+
+  plans: {
+    id: "planos",
+    eyebrow: "Planos",
+    title: "Comece com 3 dias de teste",
+    subtitle:
+      "Escolha mensal ou anual. Os dois começam com 3 dias de teste, e a assinatura é feita pela Google Play, dentro do aplicativo.",
+    trial: "3 dias de teste grátis",
+    perDayLabel: "por dia",
+    includesTitle: "Os dois planos liberam",
+    includes: ["Leitura de tela", "Botão flutuante", "Gravação"],
+    note: "Valores e condições aparecem na Google Play, antes de você assinar.",
+    monthly: {
+      name: "Mensal",
+      perDay: "R$ 0,23",
+      price: "R$ 6,90 por mês",
+      billing: "Cobrado todo mês",
+    },
+    annual: {
+      name: "Anual",
+      badge: "Melhor valor",
+      perDay: "R$ 0,19",
+      price: "R$ 69,90 por ano",
+      billing: "Cobrado uma vez por ano",
+    },
+  },
+
   faq: {
     id: "faq",
     eyebrow: "Dúvidas",
     title: "Perguntas frequentes",
+    helpTitle: "Ainda tem dúvida?",
+    helpText: "Fale com a equipe da RangelOps.",
+    helpLabel: "Falar com especialista",
+    helpHref: "/contato",
     items: [
       {
         question: "Como o DriveFlow analisa as corridas?",
@@ -164,7 +275,7 @@ export const driveflowLanding = {
       {
         question: "Como funcionam os critérios de decisão?",
         answer:
-          "Em Definir Ganhos, você escolhe ganho por km, por hora, por minuto e o valor mínimo da corrida. O indicador responde com vale a pena, avaliar ou não vale a pena — de acordo com o que você configurou.",
+          "Em Definir Decisão, você escolhe as faixas de ruim, atenção e bom de cada métrica (como ganho por km e por hora) e quais delas entram na decisão. O indicador responde com vale a pena, atenção ou não vale a pena — de acordo com o que você configurou.",
       },
       {
         question: "O DriveFlow funciona em celulares Android?",
@@ -179,7 +290,7 @@ export const driveflowLanding = {
       {
         question: "Como funciona o Premium?",
         answer:
-          "O DriveFlow Premium libera a leitura de tela, o botão flutuante e a gravação. Fechamento do Dia e histórico continuam disponíveis. A assinatura é pela Google Play, dentro do aplicativo.",
+          "O DriveFlow Premium libera a leitura de tela, o botão flutuante e a gravação. A assinatura é pela Google Play, dentro do aplicativo.",
       },
       {
         question: "Como funciona o período de teste?",
@@ -200,11 +311,11 @@ export const driveflowLanding = {
   },
 
   instagram: {
-    url: "https://www.instagram.com/driveflowbr/",
+    url: "https://www.instagram.com/driveflowofc/",
     eyebrow: "Comunidade",
     title: "Acompanhe o DriveFlow de perto",
     subtitle: "Novidades e dicas para a jornada em",
-    handle: "@driveflowbr",
+    handle: "@driveflowofc",
     ctaLabel: "Seguir no Instagram",
   },
 

@@ -1,59 +1,75 @@
 import type { Metadata } from "next";
-import { apps } from "@/config/apps";
-import { sellerflowLanding } from "@/config/sellerflow-landing";
+import { sellerflowLanding, GOOGLE_PLAY_URL } from "@/config/sellerflow-landing";
 import {
-  SellerFlowPageHeader,
   SellerFlowHero,
-  SellerFlowDifferentiators,
   SellerFlowProblem,
-  SellerFlowSolution,
-  SellerFlowProductShowcase,
-  SellerFlowHowItWorks,
+  SellerFlowStory,
+  SellerFlowTour,
+  SellerFlowWeb,
   SellerFlowPlans,
   SellerFlowFaq,
-  SellerFlowInstagram,
   SellerFlowFinalCta,
-  SellerFlowClientAccess,
+  SellerFlowStickyCta,
 } from "@/components/apps/sellerflow";
-
-const app = apps.find((a) => a.slug === "sellerflow")!;
 
 export const metadata: Metadata = {
   title: sellerflowLanding.meta.title,
   description: sellerflowLanding.meta.description,
+  alternates: { canonical: "/aplicativos/sellerflow" },
   openGraph: {
     title: sellerflowLanding.meta.title,
     description: sellerflowLanding.meta.description,
     images: [
       {
         url: "/images/apps/sellerflow/hero-productivity.png",
-        alt: "SellerFlow — precificação e lucro no desktop",
+        alt: "SellerFlow: precificação e lucro na Shopee",
       },
     ],
   },
 };
 
-export default function SellerFlowLandingPage() {
-  const googlePlayUrl = app.googlePlayUrl!;
-  const webLoginUrl = app.webAccess!.loginUrl;
+/** Dados estruturados (SEO): app Android + FAQ, a partir do mesmo conteúdo da página. */
+function buildJsonLd() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      name: "SellerFlow",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Android",
+      description: sellerflowLanding.meta.description,
+      url: "https://rangelops.com/aplicativos/sellerflow",
+      downloadUrl: GOOGLE_PLAY_URL,
+      publisher: { "@type": "Organization", name: "RangelOps", url: "https://rangelops.com" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: sellerflowLanding.faq.items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ];
+}
 
+export default function SellerFlowLandingPage() {
   return (
     <>
-      <SellerFlowPageHeader webLoginUrl={webLoginUrl} />
-      <SellerFlowHero googlePlayUrl={googlePlayUrl} />
-      <SellerFlowDifferentiators />
-      <SellerFlowProblem />
-      <SellerFlowSolution />
-      <SellerFlowProductShowcase />
-      <SellerFlowHowItWorks />
-      <SellerFlowPlans googlePlayUrl={googlePlayUrl} />
-      <SellerFlowFaq />
-      <SellerFlowInstagram />
-      <SellerFlowFinalCta
-        googlePlayUrl={googlePlayUrl}
-        appStoreUrl={app.appStoreUrl}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
       />
-      <SellerFlowClientAccess webLoginUrl={webLoginUrl} />
+      <SellerFlowHero />
+      <SellerFlowProblem />
+      <SellerFlowStory />
+      <SellerFlowTour />
+      <SellerFlowWeb />
+      <SellerFlowPlans />
+      <SellerFlowFaq />
+      <SellerFlowFinalCta />
+      <SellerFlowStickyCta href={sellerflowLanding.play.href} label={sellerflowLanding.play.label} />
     </>
   );
 }

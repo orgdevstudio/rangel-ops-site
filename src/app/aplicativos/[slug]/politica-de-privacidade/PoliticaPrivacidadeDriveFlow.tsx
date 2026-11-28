@@ -1,31 +1,18 @@
-import Link from "next/link";
 import type { App } from "@/types";
-import { Section, Container } from "@/components/ui";
-import { PrivacyCard } from "./PrivacyCard";
+import { DfLegalPage } from "@/components/apps/driveflow/legal/DfLegalPage";
+import { DfLegalCard as PrivacyCard } from "@/components/apps/driveflow/legal/DfLegalCard";
 
 export function PoliticaPrivacidadeDriveFlow({ app }: { app: App }) {
   const slug = app.slug;
 
   return (
-    <Section variant="default" background="default">
-      <Container size="xl">
-        <article className="mx-auto max-w-3xl pb-24 pt-16">
-          <Link
-            href={`/aplicativos/${slug}`}
-            className="inline-flex items-center text-sm font-medium text-[#94a3b8] transition-colors duration-200 ease-out hover:text-white"
-          >
-            ← Voltar ao {app.name}
-          </Link>
-
-          <header className="mt-12">
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.2]">
-              Política de Privacidade – DriveFlow
-            </h1>
-            <p className="mt-4 text-sm text-[#94a3b8]/80">
-              Última atualização: Março de 2026
-            </p>
-          </header>
-
+    <DfLegalPage
+      active="privacidade"
+      backHref={`/aplicativos/${slug}`}
+      backLabel={`Voltar ao ${app.name}`}
+      title="Política de Privacidade – DriveFlow"
+      updated="Última atualização: Março de 2026"
+    >
           <div className="mt-10 space-y-6 text-[#94a3b8]/90">
             <p className="text-base leading-[1.75]">
               O DriveFlow é desenvolvido pela Rangel Ops para motoristas que
@@ -325,7 +312,7 @@ export function PoliticaPrivacidadeDriveFlow({ app }: { app: App }) {
               </p>
               <a
                 href="mailto:support@rangelops.com"
-                className="mt-2 inline-block font-medium text-[#0EA5E9] transition-colors duration-200 ease-out hover:text-[#22D3EE]"
+                className="mt-2 inline-block font-medium text-flame-400 transition-colors duration-200 ease-out hover:text-flame-300"
               >
                 support@rangelops.com
               </a>
@@ -378,23 +365,12 @@ export function PoliticaPrivacidadeDriveFlow({ app }: { app: App }) {
               </p>
               <a
                 href="mailto:support@rangelops.com"
-                className="mt-2 inline-block font-medium text-[#0EA5E9] transition-colors duration-200 ease-out hover:text-[#22D3EE]"
+                className="mt-2 inline-block font-medium text-flame-400 transition-colors duration-200 ease-out hover:text-flame-300"
               >
                 support@rangelops.com
               </a>
             </PrivacyCard>
           </div>
-
-          <footer className="mt-16 border-t border-white/10 pt-8">
-            <Link
-              href={`/aplicativos/${slug}`}
-              className="inline-flex items-center text-sm font-medium text-[#94a3b8] transition-colors duration-200 ease-out hover:text-white"
-            >
-              ← Voltar ao {app.name}
-            </Link>
-          </footer>
-        </article>
-      </Container>
-    </Section>
+    </DfLegalPage>
   );
 }

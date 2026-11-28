@@ -1,10 +1,23 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
+import { getAppBrand } from "@/config/app-brand";
 import { Container, Logo } from "@/components/ui";
 
 export function Footer() {
+  const appBrand = getAppBrand(usePathname());
+
   return (
-    <footer className="border-t border-white/5 bg-[#0A1624] pt-20 lg:pt-28">
+    <footer
+      data-app={appBrand?.slug}
+      className={
+        appBrand
+          ? appBrand.footerClass
+          : "border-t border-white/5 bg-[#0A1624] pt-20 lg:pt-28"
+      }
+    >
       <Container size="xl">
         <div className="pb-16 lg:pb-20">
           <div className="grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-12 lg:gap-10">
@@ -56,7 +69,7 @@ export function Footer() {
           </div>
 
           <div className="mt-14 border-t border-white/5 pt-6">
-            <p className="text-center text-[12px] text-[#94a3b8]/60">
+            <p suppressHydrationWarning className="text-center text-[12px] text-[#94a3b8]/60">
               © {new Date().getFullYear()} {siteConfig.brand.name}. Todos os
               direitos reservados.
             </p>

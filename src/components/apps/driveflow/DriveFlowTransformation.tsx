@@ -1,156 +1,84 @@
 import Image from "next/image";
-import { Section, Container, SectionReveal } from "@/components/ui";
 import { driveflowLanding } from "@/config/driveflow-landing";
-import { driveflowMedia } from "@/config/driveflow-media";
+import { driveflowMedia, type DriveflowMediaAsset } from "@/config/driveflow-media";
 import { cn } from "@/lib/utils";
-import type { DriveflowMediaAsset } from "@/config/driveflow-media";
+import { Icon } from "./icons";
+import { Reveal } from "./Reveal";
+import { Accent, DfSection, SectionHeader } from "./ui";
 
-function StageVisual({ asset }: { asset: DriveflowMediaAsset }) {
+function Visual({ asset, muted }: { asset: DriveflowMediaAsset; muted?: boolean }) {
   return (
-    <div className="relative mt-5 aspect-[3/2] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#050B14]">
-      {asset.ready ? (
-        <Image
-          src={asset.src}
-          alt={asset.alt}
-          width={asset.width}
-          height={asset.height}
-          className="h-full w-full object-cover object-center"
-          sizes="(max-width: 1024px) 100vw, 33vw"
-        />
-      ) : (
-        <>
-          <div
-            className="pointer-events-none absolute inset-0 opacity-50"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 35%, rgba(14,165,233,0.16) 0%, transparent 62%)",
-            }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.07]"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(148,163,184,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.35) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-            }}
-            aria-hidden
-          />
-          <p className="absolute inset-0 flex items-center justify-center px-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#94a3b8]/55">
-            {asset.slotLabel}
-          </p>
-        </>
-      )}
-    </div>
+    <Image
+      src={asset.src}
+      alt={asset.alt}
+      width={asset.width}
+      height={asset.height}
+      sizes="(max-width: 1024px) 100vw, 380px"
+      className={cn("aspect-[3/2] w-full rounded-2xl object-cover", muted && "grayscale-[0.85] brightness-90")}
+    />
   );
 }
 
 export function DriveFlowTransformation() {
-  const { transformation } = driveflowLanding;
+  const { transformation: t } = driveflowLanding;
   const media = driveflowMedia.transformation;
-  const titleParts = transformation.title.split(transformation.titleAccent);
-
-  const stages = [
-    {
-      key: "before" as const,
-      label: transformation.before.label,
-      title: transformation.before.title,
-      points: transformation.before.points,
-      description: undefined as string | undefined,
-      asset: media.before,
-      accent: false,
-      badgeClass: "bg-white/10 text-[#94a3b8] border-white/10",
-    },
-    {
-      key: "bridge" as const,
-      label: transformation.bridge.label,
-      title: transformation.bridge.title,
-      points: undefined as readonly string[] | undefined,
-      description: transformation.bridge.description,
-      asset: media.bridge,
-      accent: true,
-      badgeClass: "bg-[#0EA5E9]/15 text-[#22D3EE] border-[#0EA5E9]/35",
-    },
-    {
-      key: "after" as const,
-      label: transformation.after.label,
-      title: transformation.after.title,
-      points: transformation.after.points,
-      description: undefined as string | undefined,
-      asset: media.after,
-      accent: false,
-      badgeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500/35",
-    },
-  ];
+  const [titleStart, titleEnd = ""] = t.title.split(t.titleAccent);
 
   return (
-    <Section variant="default" background="muted">
-      <SectionReveal>
-        <Container size="xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0EA5E9]/90">
-              {transformation.eyebrow}
-            </p>
-            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl leading-[1.2]">
-              {titleParts[0]}
-              <span className="text-[#0EA5E9]">{transformation.titleAccent}</span>
-              {titleParts[1] ?? ""}
-            </h2>
-            <p className="mt-5 text-base leading-[1.65] text-[#94a3b8]/80">
-              {transformation.subtitle}
-            </p>
-          </div>
+    <DfSection tone="dark">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[520px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(255,122,26,0.14),transparent_65%)]" />
 
-          <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
-            {stages.map((stage) => (
-              <article
-                key={stage.key}
-                className={cn(
-                  "flex h-full flex-col overflow-hidden rounded-2xl border p-5 sm:p-6 transition-all duration-300 ease-out motion-safe:hover:-translate-y-px",
-                  stage.accent
-                    ? "border-[#0EA5E9]/50 bg-[rgba(14,165,233,0.07)] shadow-[0_0_40px_rgba(14,165,233,0.18)]"
-                    : "border-white/[0.06] bg-white/[0.03]"
-                )}
-              >
-                <span
-                  className={cn(
-                    "inline-flex w-fit items-center rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em]",
-                    stage.badgeClass
-                  )}
-                >
-                  {stage.label}
-                </span>
+      <Reveal>
+        <SectionHeader
+          tone="dark"
+          eyebrow={t.eyebrow}
+          title={<>{titleStart}<Accent tone="dark">{t.titleAccent}</Accent>{titleEnd}</>}
+          subtitle={t.subtitle}
+        />
+      </Reveal>
 
-                <h3 className="mt-4 text-lg font-bold tracking-tight text-white sm:text-xl">
-                  {stage.title}
-                </h3>
+      <div className="mt-14 grid items-stretch gap-5 lg:grid-cols-[1fr_1.12fr_1fr] lg:gap-6">
+        <Reveal className="h-full">
+          <article className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+            <span className="w-fit rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-fog">{t.before.label}</span>
+            <h3 className="mt-4 font-display text-xl font-bold tracking-tight">{t.before.title}</h3>
+            <div className="mt-4"><Visual asset={media.before} muted /></div>
+            <ul className="mt-5 space-y-3">
+              {t.before.points.map((point) => (
+                <li key={point} className="flex items-start gap-3 text-sm text-fog">
+                  <Icon name="x" className="mt-0.5 h-4 w-4 shrink-0 text-stop" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </Reveal>
 
-                {stage.description && (
-                  <p className="mt-2 text-sm leading-[1.65] text-[#94a3b8]/90">
-                    {stage.description}
-                  </p>
-                )}
+        <Reveal delay={120} className="h-full">
+          <article className="relative flex h-full flex-col rounded-3xl border border-flame-500/50 bg-navy-800 p-5 shadow-[0_0_80px_-24px_rgba(255,122,26,0.5)]">
+            <span className="w-fit rounded-full bg-flame-500 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-navy-950">{t.bridge.label}</span>
+            <h3 className="mt-4 font-display text-xl font-bold tracking-tight">{t.bridge.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-fog">{t.bridge.description}</p>
+            <div className="mt-5"><Visual asset={media.bridge} /></div>
+          </article>
+        </Reveal>
 
-                <StageVisual asset={stage.asset} />
-
-                {stage.points && (
-                  <ul className="mt-5 space-y-2.5">
-                    {stage.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex gap-2 text-sm leading-[1.5] text-[#94a3b8]/85"
-                      >
-                        <span className="shrink-0 text-[#0EA5E9]">—</span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            ))}
-          </div>
-        </Container>
-      </SectionReveal>
-    </Section>
+        <Reveal delay={240} className="h-full">
+          <article className="flex h-full flex-col rounded-3xl border border-go/30 bg-white/[0.03] p-5">
+            <span className="w-fit rounded-full bg-go/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-go">{t.after.label}</span>
+            <h3 className="mt-4 font-display text-xl font-bold tracking-tight">{t.after.title}</h3>
+            <div className="mt-4"><Visual asset={media.after} /></div>
+            <ul className="mt-5 space-y-3">
+              {t.after.points.map((point) => (
+                <li key={point} className="flex items-start gap-3 text-sm text-slate-200">
+                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-go" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </Reveal>
+      </div>
+    </DfSection>
   );
 }

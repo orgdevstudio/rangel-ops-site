@@ -102,6 +102,8 @@ export const apps: App[] = [
       "Calculadora inteligente de precificação para vendedores do Mercado Livre.",
     icon: "/images/apps/price-ml.png",
     status: "em-breve",
+    // Oculto das listagens por ora; a rota direta e as páginas legais continuam ativas.
+    listed: false,
     href: "/aplicativos/price-ml",
     hasLegalPages: true,
     ogImage: "/images/apps/price-ml.png",
@@ -125,7 +127,8 @@ export const apps: App[] = [
     shortDescription:
       "Aprenda idiomas por missões do dia a dia — situações reais, lições curtas e progresso claro.",
     icon: "/images/apps/biliup.png",
-    status: "em-breve",
+    status: "disponivel",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.rangel.biliup",
     href: "/aplicativos/biliup",
     hasLegalPages: true,
     ogImage: "/images/apps/biliup/og.png",

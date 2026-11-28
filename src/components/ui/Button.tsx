@@ -26,7 +26,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        "bg-[#0EA5E9] text-white hover:bg-[#0d9cd9] shadow-md shadow-[#0EA5E9]/20 hover:shadow-lg hover:shadow-[#0EA5E9]/25 hover:-translate-y-px active:translate-y-0",
+        "bg-[var(--cta-bg,#0EA5E9)] text-[var(--cta-fg,#fff)] hover:bg-[var(--cta-bg-hover,#0d9cd9)] shadow-md shadow-[#0EA5E9]/20 hover:shadow-lg hover:shadow-[#0EA5E9]/25 hover:-translate-y-px active:translate-y-0",
       secondary:
         "bg-[#0A1624] text-white border border-white/20 hover:border-white/30 hover:bg-white/5",
       outline:

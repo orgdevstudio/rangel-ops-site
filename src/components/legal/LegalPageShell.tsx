@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Section, Container, SectionReveal, Button } from "@/components/ui";
+import { dfDisplay } from "@/components/apps/driveflow/font";
+import { Reveal } from "@/components/home/Reveal";
+import { PageCta } from "@/components/pages/PageCta";
 import { legalLanding, type LegalDocument } from "@/config/legal-landing";
 import { cn } from "@/lib/utils";
 
@@ -7,88 +9,123 @@ type LegalPageShellProps = {
   document: LegalDocument;
 };
 
+const slugify = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+/** Páginas legais da RangelOps: claras, com índice lateral e leitura confortável. */
 export function LegalPageShell({ document }: LegalPageShellProps) {
   const { cta } = document;
+  // Os títulos do conteúdo já vêm numerados ("1. Aceitação..."); a numeração é mostrada à parte.
+  const sections = document.sections.map((section, i) => ({
+    ...section,
+    title: section.title.replace(/^\d+\.\s*/, ""),
+    id: `${i + 1}-${slugify(section.title.replace(/^\d+\.\s*/, ""))}`,
+    number: String(i + 1).padStart(2, "0"),
+  }));
 
   return (
-    <>
-      <section
-        className="relative overflow-hidden bg-[#050B14]"
-        aria-label={document.title}
-      >
-        <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-          <div
-            className="absolute left-1/2 top-0 h-[420px] w-[680px] -translate-x-1/2 rounded-full opacity-40 blur-[100px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(14,165,233,0.22) 0%, rgba(34,184,255,0.06) 40%, transparent 70%)",
-            }}
-          />
+    <div className={`${dfDisplay.variable} bg-white text-ink`}>
+      <section className="relative isolate overflow-hidden bg-white" aria-label={document.title}>
+        <div className="rh-dots pointer-events-none absolute inset-0 -z-10" aria-hidden />
+        <div
+          className="rh-drift pointer-events-none absolute -right-40 -top-44 -z-10 h-[520px] w-[520px] rounded-full bg-brand-100/70 blur-3xl"
+          aria-hidden
+        />
+        <div className="mx-auto w-full max-w-6xl px-6 pb-12 pt-14 text-center sm:px-8 lg:pb-16 lg:pt-20">
+          <p
+            className="df-enter inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700 shadow-sm backdrop-blur"
+            style={{ ["--df-delay" as string]: "0ms" }}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden />
+            {document.eyebrow}
+          </p>
+          <h1
+            className="df-enter font-display mx-auto mt-6 max-w-3xl text-[2.4rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl"
+            style={{ ["--df-delay" as string]: "80ms" }}
+          >
+            {document.title}
+          </h1>
+          <p
+            className="df-enter mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600"
+            style={{ ["--df-delay" as string]: "170ms" }}
+          >
+            {document.lead}
+          </p>
+          <p
+            className="df-enter mt-5 inline-flex items-center gap-2 rounded-full bg-mist px-3.5 py-1.5 text-sm font-medium text-slate-500"
+            style={{ ["--df-delay" as string]: "240ms" }}
+          >
+            {document.updatedLabel}
+          </p>
+          <nav
+            className="df-enter mt-8 flex flex-wrap items-center justify-center gap-2.5"
+            aria-label="Documentos legais"
+            style={{ ["--df-delay" as string]: "300ms" }}
+          >
+            {legalLanding.nav.map((item) => {
+              const active = item.id === document.id;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "inline-flex items-center rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 ease-out",
+                    active
+                      ? "border-ink bg-ink text-white shadow-md shadow-ink/20"
+                      : "border-ink/15 bg-white text-slate-600 hover:border-brand-500/50 hover:text-ink"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
-        <Container size="xl" className="py-16 lg:py-24">
-          <SectionReveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0EA5E9]/90">
-                {document.eyebrow}
-              </p>
-              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
-                {document.title}
-              </h1>
-              <p className="mt-6 text-base leading-[1.65] text-[#94a3b8]/80 sm:text-lg">
-                {document.lead}
-              </p>
-              <p className="mt-4 text-sm text-[#94a3b8]/60">{document.updatedLabel}</p>
-            </div>
-          </SectionReveal>
-        </Container>
       </section>
 
-      <Section variant="tight" background="muted">
-        <SectionReveal>
-          <Container size="xl">
-            <nav
-              className="flex flex-wrap items-center justify-center gap-3"
-              aria-label="Documentos legais"
-            >
-              {legalLanding.nav.map((item) => {
-                const active = item.id === document.id;
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    className={cn(
-                      "inline-flex items-center rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 ease-out",
-                      active
-                        ? "border-[#0EA5E9]/45 bg-[#0EA5E9]/15 text-[#22D3EE]"
-                        : "border-white/10 bg-white/[0.03] text-[#94a3b8] hover:border-white/20 hover:text-white"
-                    )}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
+      <section className="bg-mist py-14 lg:py-20">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 sm:px-8 lg:grid-cols-12 lg:gap-12">
+          <aside className="hidden lg:col-span-3 lg:block">
+            <nav aria-label="Neste documento" className="sticky top-28">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Neste documento</p>
+              <ol className="mt-4 space-y-1 border-l border-ink/10">
+                {sections.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href={`#${s.id}`}
+                      className="-ml-px flex gap-3 border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-slate-500 transition-colors duration-200 hover:border-brand-500 hover:text-ink"
+                    >
+                      <span className="font-semibold tabular-nums text-brand-600">{s.number}</span>
+                      <span>{s.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
             </nav>
-          </Container>
-        </SectionReveal>
-      </Section>
+          </aside>
 
-      <Section variant="default" background="default">
-        <SectionReveal>
-          <Container size="xl">
-            <article className="mx-auto max-w-3xl rounded-2xl border border-white/[0.06] bg-white/[0.03] p-8 sm:p-10 lg:p-12">
-              <div className="space-y-10">
-                {document.sections.map((section) => (
-                  <section key={section.title}>
-                    <h2 className="text-lg font-bold tracking-tight text-white leading-snug">
-                      {section.title}
-                    </h2>
-                    <div className="mt-4 space-y-4">
+          <Reveal className="lg:col-span-9">
+            <article className="rounded-[28px] border border-ink/[0.07] bg-white p-7 shadow-[0_30px_60px_-40px_rgba(11,31,63,0.35)] sm:p-10 lg:p-14">
+              <div className="divide-y divide-ink/[0.07]">
+                {sections.map((section) => (
+                  <section key={section.id} id={section.id} className="scroll-mt-28 py-9 first:pt-0 last:pb-0">
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-display text-sm font-extrabold tabular-nums text-brand-600">
+                        {section.number}
+                      </span>
+                      <h2 className="font-display text-xl font-bold leading-snug tracking-tight text-ink sm:text-2xl">
+                        {section.title}
+                      </h2>
+                    </div>
+                    <div className="mt-5 space-y-4 sm:pl-9">
                       {section.paragraphs.map((paragraph) => (
-                        <p
-                          key={paragraph.slice(0, 48)}
-                          className="text-base leading-[1.65] text-[#94a3b8]/90"
-                        >
+                        <p key={paragraph.slice(0, 48)} className="text-base leading-[1.75] text-slate-600">
                           {paragraph}
                         </p>
                       ))}
@@ -97,51 +134,19 @@ export function LegalPageShell({ document }: LegalPageShellProps) {
                 ))}
               </div>
             </article>
-          </Container>
-        </SectionReveal>
-      </Section>
+          </Reveal>
+        </div>
+      </section>
 
-      <Section variant="cta" background="dark" className="border-t border-white/[0.06]">
-        <SectionReveal>
-          <Container size="xl">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl leading-[1.2]">
-                {cta.title}
-              </h2>
-              <p className="mt-5 text-base leading-[1.65] text-[#94a3b8]/75">
-                {cta.subtitle}
-              </p>
-              <div className="mt-10 flex flex-col items-center gap-4">
-                <Link href={cta.primaryHref} className="inline-block w-full sm:w-auto">
-                  <Button size="lg" className="w-full">
-                    {cta.primaryLabel}
-                  </Button>
-                </Link>
-                <Link
-                  href={cta.secondaryHref}
-                  className="inline-flex items-center text-sm font-medium text-[#94a3b8] transition-colors duration-200 ease-out hover:text-[#0EA5E9]"
-                >
-                  {cta.secondaryLabel}
-                  <svg
-                    className="ml-1.5 h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </Link>
-              </div>
-            </div>
-          </Container>
-        </SectionReveal>
-      </Section>
-    </>
+      <PageCta
+        eyebrow="Contato"
+        title={cta.title}
+        subtitle={cta.subtitle}
+        primaryLabel={cta.primaryLabel}
+        primaryHref={cta.primaryHref}
+        secondaryLabel={cta.secondaryLabel}
+        secondaryHref={cta.secondaryHref}
+      />
+    </div>
   );
 }

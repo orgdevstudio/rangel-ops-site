@@ -1,55 +1,60 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
-import { Section, Container, SectionReveal, Badge } from "@/components/ui";
+import { useState } from "react";
 import { biliupLanding } from "@/config/biliup-landing";
+import { biliupMedia } from "@/config/biliup-media";
+import { Reveal } from "./Reveal";
+import { PlayButton } from "./ui";
 
 export function BiliUpFinalCta() {
-  const { finalCta } = biliupLanding;
+  const { finalCta, play } = biliupLanding;
+  const [soon, setSoon] = useState(false);
 
   return (
-    <Section variant="cta" background="dark">
-      <SectionReveal>
-        <Container size="md">
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="flex justify-center">
-              <Badge variant="em-breve">{finalCta.microcopy}</Badge>
-            </div>
-            <h2 className="mt-6 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl leading-[1.2]">
-              {finalCta.title}
-            </h2>
-            <p className="mt-5 text-lg font-medium leading-[1.5] text-white/90 sm:text-xl">
-              {finalCta.subtitle}
-            </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link
-                href={finalCta.primaryHref}
-                className="inline-flex items-center justify-center rounded-xl bg-[#7C3AED] px-6 py-3.5 text-base font-semibold text-white shadow-md shadow-[#7C3AED]/25 transition-all duration-300 ease-out motion-safe:hover:-translate-y-px hover:bg-[#6D28D9] hover:shadow-lg hover:shadow-[#7C3AED]/30 focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:ring-offset-2 focus:ring-offset-[#050B14]"
-              >
-                {finalCta.primaryCta}
-              </Link>
-              <Link
-                href={finalCta.secondaryHref}
-                className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 ease-out hover:border-[#8B5CF6]/40 hover:bg-[#7C3AED]/10 hover:text-[#C4B5FD] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:ring-offset-2 focus:ring-offset-[#050B14]"
-              >
-                {finalCta.secondaryCta}
-              </Link>
-            </div>
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-6">
-              <Link
-                href="/aplicativos/biliup/politica-de-privacidade"
-                className="text-sm font-medium text-[#94a3b8] transition-colors duration-200 ease-out hover:text-[#A78BFA]"
-              >
-                Política de Privacidade
-              </Link>
-              <Link
-                href="/aplicativos/biliup/exclusao-de-conta"
-                className="text-sm font-medium text-[#94a3b8] transition-colors duration-200 ease-out hover:text-[#A78BFA]"
-              >
-                Exclusão de conta e dados
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </SectionReveal>
-    </Section>
+    <section data-bu-final className="relative isolate overflow-hidden bg-night-950 pb-28 pt-24 text-white md:pb-20 lg:pt-32">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(124,58,237,0.5),transparent_70%)]" />
+      <Reveal className="mx-auto max-w-2xl px-6 text-center">
+        <Image
+          src={biliupMedia.icon.src}
+          alt={biliupMedia.icon.alt}
+          width={96}
+          height={96}
+          className="mx-auto h-24 w-24 rounded-[1.6rem] shadow-[0_24px_50px_-16px_rgba(124,58,237,0.9)] ring-1 ring-white/25"
+        />
+        <h2 className="mt-8 font-bu-display text-4xl leading-tight text-balance sm:text-5xl">{finalCta.title}</h2>
+        <p className="mt-5 text-lg leading-relaxed text-violet-100/85">{finalCta.subtitle}</p>
+        <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <PlayButton href={play.href} label={play.label} kicker={play.kicker} />
+          <button
+            type="button"
+            onClick={() => setSoon((v) => !v)}
+            aria-expanded={soon}
+            aria-controls="bu-instagram-soon"
+            className="inline-flex items-center gap-2 rounded-2xl border border-white/20 px-5 py-4 font-bu-display text-lg text-white transition-colors hover:border-violet-300/60 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden>
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+            {finalCta.instagram.label}
+            <span className="rounded-full bg-violet-500/30 px-2.5 py-0.5 text-xs font-bold text-violet-100">{finalCta.instagram.soon}</span>
+          </button>
+        </div>
+        <p id="bu-instagram-soon" role="status" aria-live="polite" className="mt-4 h-6 text-sm font-semibold text-violet-200">
+          {soon ? finalCta.instagram.message : ""}
+        </p>
+      </Reveal>
+
+      <nav aria-label={finalCta.legalTitle} className="mx-auto mt-16 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 px-6 text-sm font-semibold text-violet-200/80">
+        {finalCta.legal.map((link) => (
+          <Link key={link.href} href={link.href} className="transition-colors hover:text-white">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+    </section>
   );
 }

@@ -1,82 +1,82 @@
 import Link from "next/link";
-import { Container, Badge, SectionReveal } from "@/components/ui";
+import type { CSSProperties } from "react";
 import { driveflowLanding } from "@/config/driveflow-landing";
-import { driveflowMedia } from "@/config/driveflow-media";
-import { MediaSlot } from "./media";
-import { DriveFlowPlayButton } from "./DriveFlowPlayButton";
+import { Icon } from "./icons";
+import { OfferDemo } from "./OfferDemo";
+import { PlayButton } from "./DriveFlowPlayButton";
 
-type DriveFlowHeroProps = {
-  googlePlayUrl: string;
-};
+const enter = (ms: number) => ({ "--df-delay": `${ms}ms` }) as CSSProperties;
 
-export function DriveFlowHero({ googlePlayUrl }: DriveFlowHeroProps) {
+export function DriveFlowHero({ googlePlayUrl }: { googlePlayUrl: string }) {
   const { hero } = driveflowLanding;
+  const [titleStart, titleEnd = ""] = hero.title.split(hero.titleAccent);
 
   return (
     <section
-      className="relative overflow-hidden bg-[#050B14]"
+      data-df-hero=""
       aria-label="DriveFlow — proposta de valor"
+      className="relative isolate overflow-hidden bg-navy-950 text-white"
     >
-      <div className="absolute inset-0 -z-10" aria-hidden>
-        <div
-          className="absolute -right-24 -top-24 h-[520px] w-[520px] rounded-full opacity-30 blur-[100px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(14,165,233,0.35) 0%, rgba(34,211,238,0.08) 40%, transparent 70%)",
-          }}
-        />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -right-40 -top-40 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(47,91,255,0.26),transparent_65%)]" />
+        <div className="absolute -bottom-56 -left-40 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(255,122,26,0.16),transparent_65%)]" />
+        <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_65%_35%,black,transparent_72%)]" />
       </div>
 
-      <Container size="xl" className="w-full py-20 lg:py-28">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="order-2 min-w-0 lg:order-1 lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#94a3b8]/75">
-              {hero.eyebrow}
-            </p>
-            <div className="mt-4">
-              <Badge variant="accent">{hero.badge}</Badge>
-            </div>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
-              {hero.title}
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-[1.65] text-[#94a3b8]/80">
-              {hero.subtitle}
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <DriveFlowPlayButton href={googlePlayUrl} label={hero.primaryCta} />
-              <Link
-                href={hero.secondaryHref}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 ease-out hover:border-[#0EA5E9]/40 hover:bg-[#0EA5E9]/10 hover:text-[#0EA5E9] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:ring-offset-2 focus:ring-offset-[#050B14]"
-              >
-                {hero.secondaryCta}
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </Link>
-            </div>
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pb-20 pt-6 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pb-28 lg:pt-10">
+        <div className="min-w-0">
+          <Link
+            href="/aplicativos"
+            className="df-enter inline-flex items-center gap-2 text-sm font-medium text-fog transition-colors hover:text-white"
+            style={enter(0)}
+          >
+            <Icon name="arrow-left" className="h-4 w-4" />
+            Voltar às soluções
+          </Link>
+
+          <div className="df-enter mt-8 flex flex-wrap items-center gap-3" style={enter(80)}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white">
+              <span className="h-1.5 w-1.5 rounded-full bg-go" aria-hidden />
+              {hero.badge}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-fog">
+              {hero.eyebrow.split("·")[1]?.trim()}
+            </span>
           </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="relative">
-              <div
-                className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] opacity-60 blur-3xl motion-safe:animate-[page-enter_0.5s_var(--ease-out)_forwards]"
-                style={{
-                  background:
-                    "radial-gradient(circle at 50% 50%, rgba(14,165,233,0.35) 0%, rgba(34,211,238,0.08) 45%, transparent 70%)",
-                }}
-                aria-hidden
-              />
-              <SectionReveal>
-                <MediaSlot
-                  asset={driveflowMedia.hero}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                />
-              </SectionReveal>
-            </div>
+          <h1
+            className="df-enter mt-6 font-display text-[length:clamp(2.5rem,6.2vw,4.4rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-balance"
+            style={enter(160)}
+          >
+            {titleStart}
+            <span className="text-flame-400">{hero.titleAccent}</span>
+            {titleEnd}
+          </h1>
+
+          <p className="df-enter mt-6 max-w-xl text-lg leading-relaxed text-fog" style={enter(240)}>
+            {hero.subtitle}
+          </p>
+
+          <div className="df-enter mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" style={enter(320)}>
+            <PlayButton href={googlePlayUrl} label={hero.primaryCta} size="lg" />
+            <Link
+              href={hero.secondaryHref}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-4 text-base font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-flame-300"
+            >
+              {hero.secondaryCta}
+              <Icon name="chevron" className="h-4 w-4" />
+            </Link>
           </div>
+
+          <p className="df-enter mt-5 text-sm text-fog" style={enter(400)}>
+            {hero.microcopy}
+          </p>
         </div>
-      </Container>
+
+        <div className="df-enter" style={enter(240)}>
+          <OfferDemo caption={hero.demoCaption} />
+        </div>
+      </div>
     </section>
   );
 }

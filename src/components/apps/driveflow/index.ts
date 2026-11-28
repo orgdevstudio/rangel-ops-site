@@ -1,9 +1,12 @@
-export { DriveFlowPageHeader } from "./DriveFlowPageHeader";
 export { DriveFlowHero } from "./DriveFlowHero";
+export { DriveFlowTrustBar } from "./DriveFlowTrustBar";
 export { DriveFlowProblem } from "./DriveFlowProblem";
+export { DriveFlowHowItWorks } from "./DriveFlowHowItWorks";
 export { DriveFlowTransformation } from "./DriveFlowTransformation";
 export { DriveFlowCriteria } from "./DriveFlowCriteria";
-export { DriveFlowProductShowcase } from "./DriveFlowProductShowcase";
+export { DriveFlowShowcase } from "./DriveFlowShowcase";
+export { DriveFlowPermissions } from "./DriveFlowPermissions";
+export { DriveFlowPlans } from "./DriveFlowPlans";
 export { DriveFlowFaq } from "./DriveFlowFaq";
-export { DriveFlowInstagram } from "./DriveFlowInstagram";
 export { DriveFlowFinalCta } from "./DriveFlowFinalCta";
+export { DriveFlowStickyCta } from "./DriveFlowStickyCta";

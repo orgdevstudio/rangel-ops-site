@@ -8,4 +8,4 @@ export type { SellerflowMedia, SellerflowMediaAsset } from "./sellerflow-media";
 export { biliupLanding } from "./biliup-landing";
 export type { BiliupLanding } from "./biliup-landing";
 export { biliupMedia } from "./biliup-media";
-export type { BiliupMedia, BiliupMediaAsset } from "./biliup-media";
+export type { BiliupMedia, BiliupImage } from "./biliup-media";

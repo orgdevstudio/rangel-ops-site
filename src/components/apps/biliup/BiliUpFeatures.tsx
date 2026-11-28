@@ -1,66 +1,57 @@
-import { Section, Container, SectionReveal } from "@/components/ui";
 import { biliupLanding } from "@/config/biliup-landing";
+import { cn } from "@/lib/utils";
+import { Reveal } from "./Reveal";
+import { BuSection, SectionHeader } from "./ui";
 
-const featureIcons = [
-  <svg key="1" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-  </svg>,
-  <svg key="2" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-  </svg>,
-  <svg key="3" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-  </svg>,
-  <svg key="4" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-  </svg>,
-  <svg key="5" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-  </svg>,
-  <svg key="6" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-  </svg>,
-];
+const icons: Record<string, React.ReactNode> = {
+  journeys: <path strokeLinecap="round" strokeLinejoin="round" d="M5 19V5m0 0l4 3-4 3m4 6h10m-6-4l4 4-4 4M9 8h10" />,
+  practice: <path strokeLinecap="round" strokeLinejoin="round" d="M8 9h8M8 13h5m-9 6l2.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v13z" />,
+  audio: <path strokeLinecap="round" strokeLinejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" />,
+  progress: <path strokeLinecap="round" strokeLinejoin="round" d="M4 19h16M7 16v-4m5 4V8m5 8v-6" />,
+  calm: <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-7-4.35-7-10a4 4 0 017-2.65A4 4 0 0119 11c0 5.65-7 10-7 10z" />,
+};
 
 export function BiliUpFeatures() {
   const { features } = biliupLanding;
 
   return (
-    <Section variant="default" background="muted">
-      <SectionReveal>
-        <Container size="xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A78BFA]/90">
-              {features.eyebrow}
-            </p>
-            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl leading-[1.2]">
-              {features.title}
-            </h2>
-            <p className="mt-5 text-base leading-[1.65] text-[#94a3b8]/80">
-              {features.subtitle}
-            </p>
-          </div>
+    <BuSection id={features.id} tone="lavender">
+      <Reveal>
+        <SectionHeader eyebrow={features.eyebrow} title={features.title} />
+      </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.items.map((item, index) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 transition-all duration-300 ease-out motion-safe:hover:-translate-y-px motion-safe:hover:border-[#8B5CF6]/25"
+      <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-6">
+        {features.items.map((item, i) => {
+          const wide = item.size === "wide";
+          const dark = item.key === "journeys";
+          return (
+            <Reveal as="li" key={item.key} delay={i * 80} className={cn(wide ? "lg:col-span-3" : "lg:col-span-2", i === 0 && "sm:col-span-2")}>
+              <div
+                className={cn(
+                  "group relative h-full overflow-hidden rounded-[1.75rem] p-7 transition-all duration-500 ease-out hover:-translate-y-1",
+                  dark
+                    ? "bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-[0_28px_50px_-28px_rgba(76,29,149,0.8)]"
+                    : "border border-violet-200/70 bg-white shadow-[0_1px_2px_rgba(76,29,149,0.05)] hover:shadow-[0_24px_44px_-28px_rgba(91,33,182,0.5)]"
+                )}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#8B5CF6]/25 bg-[#7C3AED]/10 text-[#A78BFA]">
-                  {featureIcons[index]}
-                </div>
-                <h3 className="mt-5 text-base font-bold tracking-tight text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.65] text-[#94a3b8]/85">
-                  {item.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </SectionReveal>
-    </Section>
+                {dark && <div aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-fuchsia-400/25 blur-2xl" />}
+                <span
+                  className={cn(
+                    "relative flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110",
+                    dark ? "bg-white/15 text-white" : "bg-violet-100 text-violet-700"
+                  )}
+                >
+                  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.7} aria-hidden>
+                    {icons[item.key]}
+                  </svg>
+                </span>
+                <h3 className={cn("relative mt-6 font-bu-display text-2xl", dark ? "text-white" : "text-night-900")}>{item.title}</h3>
+                <p className={cn("relative mt-2 text-[15px] leading-relaxed", dark ? "text-violet-100" : "text-slate-600")}>{item.text}</p>
+              </div>
+            </Reveal>
+          );
+        })}
+      </ul>
+    </BuSection>
   );
 }

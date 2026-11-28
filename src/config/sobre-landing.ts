@@ -1,69 +1,83 @@
 /**
  * Copy editorial da página Sobre (institucional).
- * Sem citação de aplicativos específicos.
+ * Sem números, datas ou compromissos que não estejam no produto: os indicadores
+ * do topo são derivados do catálogo de apps na própria página.
  */
 
 export const sobreLanding = {
   meta: {
     title: "Sobre",
     description:
-      "Conheça a RangelOps: empresa que desenvolve soluções digitais em aplicativos para organização, automação e crescimento de operações. Missão, visão e como trabalhamos.",
+      "A RangelOps é uma empresa brasileira de tecnologia focada em aplicativos para quem vende, dirige e aprende. Conheça a nossa missão, visão e como trabalhamos.",
   },
 
-  intro: {
-    eyebrow: "Institucional",
-    title: "RangelOps",
+  hero: {
+    eyebrow: "Sobre a RangelOps",
+    title: "Aplicativos com acabamento de",
+    accent: "produto",
+    titleAfter: "para o dia a dia",
     subtitle:
-      "Desenvolvemos soluções digitais em aplicativos para negócios que precisam de organização, automação e crescimento — com clareza no dia a dia da operação.",
+      "Somos uma empresa brasileira de tecnologia. Em vez de um sistema para tudo, criamos apps enxutos, cada um excelente em uma tarefa, com o mesmo padrão de clareza e cuidado.",
   },
 
   who: {
     eyebrow: "Quem somos",
-    title: "Uma empresa feita para a operação real",
-    body: "A RangelOps nasceu para resolver um problema recorrente: negócios que crescem, mas perdem o controle em planilhas, ferramentas dispersas e decisões no feeling. Criamos aplicativos pensados para o Brasil — estáveis, seguros e capazes de evoluir junto com quem usa.",
+    title: "Feita para quem resolve a operação no dia a dia",
+    quote:
+      "Negócios e pessoas perdem tempo em planilhas, ferramentas dispersas e decisões no feeling. A gente transforma isso em aplicativos diretos, que mostram a informação certa na hora certa.",
+    body: "A RangelOps nasceu desse problema recorrente. Cada aplicativo parte de uma situação real, como precificar uma venda, decidir uma corrida ou praticar um idioma, e é desenhado para ser entendido logo no primeiro uso, no celular ou no computador.",
   },
 
   missionVision: {
     mission: {
-      title: "Missão",
-      body: "Dar clareza e controle operacional a equipes e gestores — para que o tempo vá para decisões que movem o negócio, não para tarefas que travam o crescimento.",
+      eyebrow: "Missão",
+      title: "Dar clareza e controle a quem decide todos os dias",
+      body: "Entregar aplicativos que devolvem tempo: menos tarefa que trava, mais decisão que move o negócio e a rotina.",
     },
     vision: {
-      title: "Visão",
-      body: "Ser referência em soluções digitais para operações no Brasil: um ecossistema de aplicativos que se complementam e acompanham o negócio no tempo.",
+      eyebrow: "Visão",
+      title: "Uma família de apps que cresce junto",
+      body: "Ser referência em soluções digitais no Brasil, com aplicativos que se complementam e acompanham as pessoas ao longo do tempo.",
     },
   },
 
   how: {
     eyebrow: "Como trabalhamos",
-    title: "Produto, segurança e proximidade",
-    subtitle:
-      "Três princípios que guiam tudo o que construímos — do primeiro uso à evolução contínua.",
+    title: "Produto, privacidade e proximidade",
+    subtitle: "Três princípios que guiam o que construímos, do primeiro uso à evolução contínua.",
     pillars: [
       {
         title: "Produto que evolui",
         description:
-          "Cada solução é pensada para começar simples, permanecer estável e crescer sem trocar de base. Atualizações contínuas, com qualidade e previsibilidade.",
+          "Cada solução começa simples, permanece estável e cresce sem trocar de base. Lançamos, ouvimos quem usa e melhoramos a cada versão.",
       },
       {
-        title: "Segurança no centro",
+        title: "Privacidade por padrão",
         description:
-          "LGPD, proteção de dados e governança fazem parte do desenho do produto — não são um anexo. Seus dados permanecem sob seu controle.",
+          "Política de privacidade e exclusão de conta ficam em páginas próprias de cada app, com controle do usuário sobre a própria conta.",
       },
       {
-        title: "Suporte próximo",
+        title: "Suporte direto",
         description:
-          "Equipe alinhada ao seu negócio: acompanhamento real, resposta clara e evolução contínua com base no que a operação precisa.",
+          "Você fala com quem desenvolve. Dúvidas, sugestões e problemas chegam à equipe pelo formulário ou pelo e-mail de suporte.",
       },
     ],
   },
 
+  apps: {
+    eyebrow: "Os apps da casa",
+    title: "O que já está no ar",
+    linkLabel: "Ver todos os aplicativos",
+    linkHref: "/aplicativos",
+  },
+
   cta: {
-    title: "Quer entender como podemos ajudar o seu negócio?",
-    subtitle: "Converse com a nossa equipe. Sem compromisso.",
-    primaryLabel: "Falar com nossa equipe",
+    eyebrow: "Contato",
+    title: "Quer conversar com a equipe?",
+    subtitle: "Dúvidas, parcerias ou ideias. Fale direto com quem desenvolve.",
+    primaryLabel: "Falar com a RangelOps",
     primaryHref: "/contato",
-    secondaryLabel: "Ver nossos aplicativos",
+    secondaryLabel: "Ver aplicativos",
     secondaryHref: "/aplicativos",
   },
 } as const;

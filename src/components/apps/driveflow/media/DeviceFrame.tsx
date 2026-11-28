@@ -7,34 +7,19 @@ export type DeviceFrameProps = {
   className?: string;
 };
 
-export function DeviceFrame({
-  variant = "composition",
-  children,
-  className,
-}: DeviceFrameProps) {
+/** Moldura de aparelho (celular) ou painel arredondado para composições. */
+export function DeviceFrame({ variant = "composition", children, className }: DeviceFrameProps) {
   if (variant === "phone") {
     return (
-      <div className={cn("relative mx-auto w-full max-w-[300px] sm:max-w-[340px]", className)}>
-        <div
-          className="pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] opacity-70 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 40%, rgba(14,165,233,0.35) 0%, rgba(34,211,238,0.08) 45%, transparent 70%)",
-          }}
-          aria-hidden
-        />
-
-        <div
-          className={cn(
-            "group relative rounded-[2rem] border border-white/10 bg-[#0B1220] p-2.5",
-            "shadow-[0_24px_64px_-12px_rgba(0,0,0,0.65),0_0_40px_rgba(14,165,233,0.12)]",
-            "transition-all duration-300 ease-out",
-            "motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_28px_72px_-12px_rgba(0,0,0,0.7),0_0_56px_rgba(14,165,233,0.2)]"
-          )}
-        >
-          <div className="overflow-hidden rounded-[1.45rem] bg-[#050B14] ring-1 ring-white/10">
-            {children}
-          </div>
+      <div
+        className={cn(
+          "relative mx-auto w-full max-w-[280px] rounded-[2.2rem] border border-white/15 bg-navy-800 p-2 sm:max-w-[300px]",
+          "shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]",
+          className
+        )}
+      >
+        <div className="overflow-hidden rounded-[1.75rem] bg-[#0a1424] ring-1 ring-black/40">
+          {children}
         </div>
       </div>
     );
@@ -43,9 +28,7 @@ export function DeviceFrame({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0A1624]/80 p-2 sm:p-3 backdrop-blur-sm",
-        "shadow-[0_0_40px_rgba(14,165,233,0.1)]",
-        "transition-all duration-300 ease-out motion-safe:hover:-translate-y-px motion-safe:hover:shadow-[0_0_56px_rgba(14,165,233,0.16)]",
+        "relative overflow-hidden rounded-3xl border border-white/10 bg-navy-800 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.6)]",
         className
       )}
     >
