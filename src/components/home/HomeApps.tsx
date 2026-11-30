@@ -36,8 +36,24 @@ export function HomeApps() {
                     style={{ background: theme.glow, opacity: 0.7 }}
                     aria-hidden
                   />
-                  <div className="relative flex items-start justify-between gap-3">
-                    <div className="relative h-20 w-20 overflow-hidden rounded-[22px] shadow-[0_16px_30px_-10px_rgba(0,0,0,0.45)] ring-1 ring-white/25 transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-rotate-3">
+
+                  {theme.screenshot && (
+                    <div
+                      className="pointer-events-none absolute -bottom-6 -right-6 h-[230px] w-[108px] rotate-[9deg] overflow-hidden rounded-[18px] border-[3px] border-white/20 shadow-[0_26px_44px_-18px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:rotate-[3deg] sm:h-[260px] sm:w-[122px]"
+                      aria-hidden
+                    >
+                      <Image
+                        src={theme.screenshot.src}
+                        alt=""
+                        fill
+                        sizes="130px"
+                        className="rh-shot object-cover object-top"
+                      />
+                    </div>
+                  )}
+
+                  <div className="relative flex items-start justify-between gap-3 pr-20 sm:pr-24">
+                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[22px] shadow-[0_16px_30px_-10px_rgba(0,0,0,0.45)] ring-1 ring-white/25 transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-rotate-3">
                       {(theme.icon ?? app.icon) && (
                         <Image
                           src={(theme.icon ?? app.icon) as string}
@@ -51,8 +67,8 @@ export function HomeApps() {
                     <span
                       className={
                         live
-                          ? "inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur"
-                          : "inline-flex items-center rounded-full border border-white/30 px-3 py-1 text-xs font-semibold text-white/90"
+                          ? "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur"
+                          : "inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/30 px-3 py-1 text-xs font-semibold text-white/90"
                       }
                     >
                       {live && (
@@ -62,10 +78,10 @@ export function HomeApps() {
                     </span>
                   </div>
 
-                  <h3 className="font-display relative mt-auto pt-14 text-3xl font-extrabold tracking-tight">
+                  <h3 className="font-display relative mt-auto max-w-[75%] pt-14 text-3xl font-extrabold tracking-tight sm:max-w-[68%]">
                     {app.name}
                   </h3>
-                  <p className="relative mt-3 text-[15px] leading-relaxed text-white/80">
+                  <p className="relative mt-3 max-w-[78%] text-[15px] leading-relaxed text-white/80 sm:max-w-[70%]">
                     {app.shortDescription ?? app.description}
                   </p>
                   <span

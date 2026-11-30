@@ -44,8 +44,26 @@ export function HomeHero() {
             style={{ ["--df-delay" as string]: "80ms" }}
           >
             {hero.titleBefore}{" "}
-            <span className="bg-gradient-to-r from-brand-600 via-brand-400 to-brand-600 bg-clip-text text-transparent">
-              {hero.titleAccent}
+            <span className="relative inline-block">
+              <span className="bg-gradient-to-r from-brand-600 via-brand-400 to-brand-600 bg-clip-text text-transparent">
+                {hero.titleAccent}
+              </span>
+              <svg
+                className="rh-underline pointer-events-none absolute -bottom-1 left-0 h-[0.18em] w-full"
+                viewBox="0 0 100 10"
+                preserveAspectRatio="none"
+                style={{ ["--rh-u-delay" as string]: "1050ms" }}
+                aria-hidden
+              >
+                <path
+                  d="M1 6.5C18 3, 40 2, 55 4.5S85 8, 99 5"
+                  fill="none"
+                  stroke="var(--color-brand-500)"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  pathLength={1}
+                />
+              </svg>
             </span>{" "}
             {hero.titleAfter}
           </h1>

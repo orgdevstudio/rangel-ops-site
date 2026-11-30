@@ -510,13 +510,41 @@ body {
 }
 .rh-sheen:hover::after { transform: translateX(120%); }
 
+/* Prévia real do app no card: chega discreta e "revela" quando a seção entra na tela */
+.rh-shot {
+  filter: saturate(0.25) brightness(0.85);
+  transform: scale(1.04);
+  transition: filter 1.1s var(--ease-spring), transform 1.1s var(--ease-spring);
+}
+.df-reveal.is-in .rh-shot {
+  filter: none;
+  transform: scale(1);
+}
+
+/* Traço desenhado sob a palavra de destaque do hero: aparece uma vez, depois do df-enter */
+@keyframes rh-underline-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+/* pathLength="1" é setado via atributo SVG no elemento; aqui só a animação */
+.rh-underline path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: rh-underline-draw 0.7s var(--ease-spring) both;
+  animation-delay: var(--rh-u-delay, 760ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rh-float, .rh-drift, .rh-spin, .rh-spin-rev, .rh-marquee, .rh-pop { animation: none !important; }
   .rh-pop { opacity: 1; }
   .rh-sheen::after { display: none; }
+  .rh-shot { filter: none; transform: none; transition: none; }
+  .rh-underline path { animation: none; stroke-dashoffset: 0; }
 }
 @media (scripting: none) {
   .rh-pop { animation: none; opacity: 1; }
+  .rh-shot { filter: none; transform: none; }
+  .rh-underline path { animation: none; stroke-dashoffset: 0; }
 }
 
 
