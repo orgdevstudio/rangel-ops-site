@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# design-taste-frontend skill: local check/gate scratch state
+/.taste-skill/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
